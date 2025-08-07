@@ -1,7 +1,54 @@
--- Document management database schema
--- This file initializes the PostgreSQL database with tables for document tracking
+-- Multi-tenant RAG Document management database schema
+-- This file initializes the PostgreSQL database with tables for user authentication and document tracking
 
--- Create documents table to track uploaded files
+-- Create users table for NextAuth.js
+CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+    name TEXT,
+    email TEXT UNIQUE NOT NULL,
+    email_verified TIMESTAMPTZ,
+    image TEXT,
+    password TEXT,                                  -- For credentials authentication
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create accounts table for NextAuth.js (OAuth providers)
+CREATE TABLE IF NOT EXISTS accounts (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    type TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    provider_account_id TEXT NOT NULL,
+    refresh_token TEXT,
+    access_token TEXT,
+    expires_at INTEGER,
+    token_type TEXT,
+    scope TEXT,
+    id_token TEXT,
+    session_state TEXT,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE (provider, provider_account_id)
+);
+
+-- Create sessions table for NextAuth.js
+CREATE TABLE IF NOT EXISTS sessions (
+    id TEXT PRIMARY KEY,
+    session_token TEXT UNIQUE NOT NULL,
+    user_id TEXT NOT NULL,
+    expires TIMESTAMPTZ NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Create verification tokens table for NextAuth.js
+CREATE TABLE IF NOT EXISTS verificationtokens (
+    identifier TEXT NOT NULL,
+    token TEXT UNIQUE NOT NULL,
+    expires TIMESTAMPTZ NOT NULL,
+    UNIQUE (identifier, token)
+);
+
+-- Create documents table to track uploaded files (now with user ownership)
 CREATE TABLE IF NOT EXISTS documents (
     id SERIAL PRIMARY KEY,
     file_id VARCHAR(64) UNIQUE NOT NULL,           -- SHA256 hash from your workflow
@@ -16,13 +63,18 @@ CREATE TABLE IF NOT EXISTS documents (
     error_message TEXT,                            -- Store any processing errors
     metadata JSONB,                                -- Additional metadata as JSON
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Multi-tenancy: Each document belongs to a user
+    user_id TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 -- Create indexes for performance
 CREATE INDEX IF NOT EXISTS idx_documents_file_id ON documents(file_id);
 CREATE INDEX IF NOT EXISTS idx_documents_upload_time ON documents(upload_time);
 CREATE INDEX IF NOT EXISTS idx_documents_status ON documents(processing_status);
+CREATE INDEX IF NOT EXISTS idx_documents_user_id ON documents(user_id);
 
 -- Create document_chunks table to track individual chunks
 CREATE TABLE IF NOT EXISTS document_chunks (
@@ -48,28 +100,43 @@ CREATE TABLE IF NOT EXISTS upload_sessions (
     status VARCHAR(50) DEFAULT 'started',          -- started, uploading, processing, completed, failed
     progress_percentage INTEGER DEFAULT 0,
     current_step VARCHAR(100),                     -- Current processing step
-    total_steps INTEGER DEFAULT 0,
     error_details TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (file_id) REFERENCES documents(file_id) ON DELETE SET NULL
 );
 
--- Create trigger to update updated_at timestamp
-CREATE OR REPLACE FUNCTION update_modified_column()
+-- Create indexes for upload sessions
+CREATE INDEX IF NOT EXISTS idx_upload_sessions_session_id ON upload_sessions(session_id);
+CREATE INDEX IF NOT EXISTS idx_upload_sessions_file_id ON upload_sessions(file_id);
+
+-- Function to automatically update updated_at timestamps
+CREATE OR REPLACE FUNCTION update_updated_at_column()
 RETURNS TRIGGER AS $$
 BEGIN
-    NEW.updated_at = now();
+    NEW.updated_at = CURRENT_TIMESTAMP;
     RETURN NEW;
 END;
 $$ language 'plpgsql';
 
-CREATE TRIGGER update_documents_modtime 
+-- Create triggers for automatic timestamp updates
+DROP TRIGGER IF EXISTS update_documents_updated_at ON documents;
+CREATE TRIGGER update_documents_updated_at 
     BEFORE UPDATE ON documents 
-    FOR EACH ROW EXECUTE FUNCTION update_modified_column();
+    FOR EACH ROW 
+    EXECUTE FUNCTION update_updated_at_column();
 
-CREATE TRIGGER update_upload_sessions_modtime 
+DROP TRIGGER IF EXISTS update_upload_sessions_updated_at ON upload_sessions;
+CREATE TRIGGER update_upload_sessions_updated_at 
     BEFORE UPDATE ON upload_sessions 
-    FOR EACH ROW EXECUTE FUNCTION update_modified_column();
+    FOR EACH ROW 
+    EXECUTE FUNCTION update_updated_at_column();
+
+DROP TRIGGER IF EXISTS update_users_updated_at ON users;
+CREATE TRIGGER update_users_updated_at 
+    BEFORE UPDATE ON users 
+    FOR EACH ROW 
+    EXECUTE FUNCTION update_updated_at_column();
 
 -- Insert initial data or sample records if needed
 -- (Uncomment below if you want sample data)
