@@ -54,6 +54,10 @@
               {
                 "name": "file_id",
                 "value": "={{ $('Update Status').item.json.file_id }}"
+              },
+              {
+                "name": "user_id",
+                "value": "={{ $('Update Status').item.json.user_id }}"
               }
             ]
           }
@@ -1173,7 +1177,7 @@
   },
   "active": true,
   "settings": {},
-  "versionId": "1c17a235-f55a-4a99-864a-594b18d52b87",
+  "versionId": "279ebf26-2b02-4aa0-9d8d-575bdfce3c88",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f07f836cac22cad92e5e5eaae0fd8126a9218c771c9e8519790581de3bb2e0e0"

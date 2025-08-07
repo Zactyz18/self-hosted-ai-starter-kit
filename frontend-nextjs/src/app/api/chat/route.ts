@@ -55,7 +55,7 @@ export async function POST(request: Request) {
         success: false,
         message: "The AI service is not available right now. Please try again in a moment or check if n8n workflows are activated.",
         meta: { documentsUsed: 0, hasContext: false }
-      })
+    })
     }
 
   } catch (error) {

@@ -1,4 +1,4 @@
-import NextAuth, { NextAuthConfig } from "next-auth"
+import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 import GoogleProvider from "next-auth/providers/google"
 import { PrismaClient } from "@prisma/client"
@@ -6,24 +6,22 @@ import bcrypt from "bcryptjs"
 
 const prisma = new PrismaClient()
 
-export const { handlers, signIn, signOut, auth } = NextAuth({
+const config = {
   providers: [
     CredentialsProvider({
-      name: "credentials",
+      name: "credentials", 
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" }
       },
-      async authorize(credentials) {
+      async authorize(credentials: any) {
         if (!credentials?.email || !credentials?.password) {
           return null
         }
 
         try {
           const user = await prisma.user.findUnique({
-            where: {
-              email: credentials.email as string
-            }
+            where: { email: credentials.email as string }
           })
 
           if (!user || !user.password) {
@@ -57,9 +55,50 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     })
   ],
   session: {
-    strategy: "jwt",
+    strategy: "jwt" as const,
   },
   callbacks: {
+    async signIn({ user, account }: any) {
+      if (account?.provider === "google") {
+        try {
+          const existingUser = await prisma.user.findUnique({
+            where: { email: user.email! }
+          })
+
+          if (existingUser) {
+            // Link Google account to existing user
+            user.id = existingUser.id
+            
+            // Update user with Google info if needed
+            await prisma.user.update({
+              where: { id: existingUser.id },
+              data: {
+                name: existingUser.name || user.name,
+                image: existingUser.image || user.image,
+                emailVerified: new Date(),
+              }
+            })
+          } else {
+            // Create new user for first-time Google OAuth sign-in
+            const newUser = await prisma.user.create({
+              data: {
+                email: user.email!,
+                name: user.name,
+                image: user.image,
+                emailVerified: new Date(),
+              }
+            })
+            
+            // Set the user ID to the newly created user
+            user.id = newUser.id
+          }
+        } catch (error) {
+          console.error("Error handling Google OAuth sign-in:", error)
+          return false
+        }
+      }
+      return true
+    },
     async jwt({ token, user }: any) {
       if (user) {
         token.userId = user.id
@@ -76,4 +115,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   pages: {
     signIn: "/auth/signin",
   },
-}) 
+}
+
+export const { handlers, signIn, signOut, auth } = NextAuth(config) 

@@ -43,7 +43,7 @@ export async function POST(request: Request) {
       return NextResponse.json(result)
     } catch (n8nError) {
       console.warn("n8n not available for upload:", n8nError)
-      return NextResponse.json({
+    return NextResponse.json({
         success: false,
         error: "Document processing service is not available. Please try again in a moment or check if n8n workflows are activated."
       }, { status: 503 })

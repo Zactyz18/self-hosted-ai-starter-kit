@@ -70,13 +70,13 @@ export default function Home() {
                   <p className="font-medium text-slate-900">{session.user?.name || 'User'}</p>
                   <p className="text-slate-500 text-xs">{session.user?.email}</p>
                 </div>
-              </div>
-              <button
-                onClick={handleSignOut}
-                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-slate-700 bg-slate-100 hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4EACFA]"
-              >
-                Sign out
-              </button>
+            </div>
+            <button
+              onClick={handleSignOut}
+              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-slate-700 bg-slate-100 hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4EACFA]"
+            >
+              Sign out
+            </button>
             </div>
           </div>
         </div>
@@ -147,7 +147,7 @@ export default function Home() {
           <div className="border-t border-slate-800 mt-6 pt-4">
             <p className="text-slate-400 text-sm text-center">
               &copy; 2025 Initium Softworks LLC. All rights reserved.
-            </p>
+          </p>
           </div>
         </div>
       </footer>

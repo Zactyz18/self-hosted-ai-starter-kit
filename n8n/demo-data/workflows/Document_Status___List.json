@@ -32,6 +32,14 @@
           "cachedResultName": "documents"
         },
         "returnAll": true,
+        "where": {
+          "values": [
+            {
+              "column": "user_id",
+              "value": "={{ $json.query.user_id }}"
+            }
+          ]
+        },
         "options": {}
       },
       "type": "n8n-nodes-base.postgres",
@@ -91,7 +99,7 @@
   },
   "active": true,
   "settings": {},
-  "versionId": "5aeb90d7-5e4a-4fd5-a2d9-e37d1cc13f4b",
+  "versionId": "5e5ab994-ca8e-427b-9e5b-e2cff309ab27",
   "meta": {
     "instanceId": "f07f836cac22cad92e5e5eaae0fd8126a9218c771c9e8519790581de3bb2e0e0"
   },

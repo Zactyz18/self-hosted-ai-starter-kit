@@ -5,5 +5,7 @@ DONE 1. Delete from Qdrant (and add metadata for deelete_ )
     (auto reload status) 
     (remove Tip) 
     (error loading documents -> none available) 
+    (chat message send scrolls down)
 DONE 5. fix pdf support 
 DONE 6. troubleshoot chat 
+7. Google and Microsoft sign up/in 

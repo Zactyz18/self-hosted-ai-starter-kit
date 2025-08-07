@@ -72,6 +72,10 @@
             {
               "column": "file_id",
               "value": "={{ $json.body.file_id }}"
+            },
+            {
+              "column": "user_id",
+              "value": "={{ $json.body.user_id }}"
             }
           ]
         },
@@ -372,7 +376,7 @@
   },
   "active": true,
   "settings": {},
-  "versionId": "69b0aee5-acdf-42c5-97ee-b4b135b15099",
+  "versionId": "e638e547-f42f-490b-8d2c-dc92c0a969a5",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f07f836cac22cad92e5e5eaae0fd8126a9218c771c9e8519790581de3bb2e0e0"

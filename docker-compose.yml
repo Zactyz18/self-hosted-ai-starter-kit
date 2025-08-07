@@ -147,6 +147,7 @@ services:
     container_name: rag-frontend-nextjs
     networks: ['demo']
     restart: unless-stopped
+    env_file: .env
     environment:
       - NODE_ENV=production
       - DATABASE_URL=postgresql://pdfai:pdfai@postgres:5432/n8n?schema=public
@@ -156,6 +157,12 @@ services:
       - AUTH_SECRET=${AUTH_SECRET:-${NEXTAUTH_SECRET:-your-super-secret-nextauth-key-change-this-in-production}}
       - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-${AUTH_SECRET:-your-super-secret-nextauth-key-change-this-in-production}}
       - N8N_WEBHOOK_BASE_URL=http://n8n:5678/webhook
+      # Google OAuth
+      - GOOGLE_CLIENT_ID
+      - GOOGLE_CLIENT_SECRET
+      # Microsoft OAuth (optional)
+      - MICROSOFT_CLIENT_ID
+      - MICROSOFT_CLIENT_SECRET
     depends_on:
       - postgres
       - n8n

@@ -68,11 +68,11 @@ export async function GET() {
     } catch (n8nError) {
       console.warn("n8n not available, returning empty documents list:", n8nError)
       // Return empty documents list instead of error when n8n is not available
-      return NextResponse.json({
-        success: true,
+    return NextResponse.json({
+      success: true,
         data: [],
         message: "Document service is starting up. Please try again in a moment."
-      })
+    })
     }
 
   } catch (error) {
