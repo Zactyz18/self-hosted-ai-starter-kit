@@ -36,8 +36,7 @@ services:
     container_name: pgadmin
     networks: ['demo']
     restart: unless-stopped
-    ports:
-      - "5050:80"
+    # Port forwarding removed - access via nginx reverse proxy only
     environment:
       - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL:-admin@admin.com}
       - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_DEFAULT_PASSWORD:-admin}

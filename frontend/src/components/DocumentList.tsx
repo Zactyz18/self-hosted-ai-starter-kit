@@ -6,11 +6,14 @@ interface DocumentListProps {
   onDeleteSuccess: () => void;
 }
 
+const AUTO_REFRESH_INTERVAL = 5000; // 5 seconds
+
 export const DocumentList: React.FC<DocumentListProps> = ({ refreshTrigger, onDeleteSuccess }) => {
   const [documents, setDocuments] = useState<Document[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState<string>('');
+  const [autoRefreshEnabled, setAutoRefreshEnabled] = useState(true);
 
   const fetchDocuments = async () => {
     setIsLoading(true);
@@ -125,6 +128,23 @@ export const DocumentList: React.FC<DocumentListProps> = ({ refreshTrigger, onDe
     fetchDocuments();
   }, [refreshTrigger]);
 
+  // Auto-refresh when documents are processing
+  useEffect(() => {
+    if (!autoRefreshEnabled) return;
+
+    const hasProcessingDocs = documents.some(
+      doc => doc.isProcessing || doc.processingStatus === 'processing' || doc.processingStatus === 'vectorizing'
+    );
+
+    if (hasProcessingDocs) {
+      const intervalId = setInterval(() => {
+        fetchDocuments();
+      }, AUTO_REFRESH_INTERVAL);
+
+      return () => clearInterval(intervalId);
+    }
+  }, [documents, autoRefreshEnabled]);
+
   if (isLoading) {
     return (
       <div className="w-full max-w-4xl mx-auto">
@@ -164,13 +184,34 @@ export const DocumentList: React.FC<DocumentListProps> = ({ refreshTrigger, onDe
     <div className="w-full max-w-4xl mx-auto">
       <div className="bg-white rounded-lg shadow-lg p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-slate-900">Uploaded Documents</h2>
-          <button
-            onClick={fetchDocuments}
-            className="px-3 py-1 text-sm bg-slate-100 text-slate-600 rounded-md hover:bg-slate-200 transition-colors"
-          >
-            Refresh
-          </button>
+          <div className="flex items-center space-x-3">
+            <h2 className="text-2xl font-bold text-slate-900">Uploaded Documents</h2>
+            {documents.some(doc => doc.isProcessing || doc.processingStatus === 'processing' || doc.processingStatus === 'vectorizing') && (
+              <div className="flex items-center space-x-2 px-3 py-1 bg-blue-50 text-blue-600 rounded-md text-sm">
+                <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
+                <span>Auto-refreshing...</span>
+              </div>
+            )}
+          </div>
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={() => setAutoRefreshEnabled(!autoRefreshEnabled)}
+              className={`px-3 py-1 text-sm rounded-md transition-colors ${
+                autoRefreshEnabled 
+                  ? 'bg-green-100 text-green-700 hover:bg-green-200' 
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+              title={autoRefreshEnabled ? 'Disable auto-refresh' : 'Enable auto-refresh'}
+            >
+              {autoRefreshEnabled ? '◉ Auto' : '○ Auto'}
+            </button>
+            <button
+              onClick={fetchDocuments}
+              className="px-3 py-1 text-sm bg-slate-100 text-slate-600 rounded-md hover:bg-slate-200 transition-colors"
+            >
+              Refresh
+            </button>
+          </div>
         </div>
 
         {documents.length === 0 ? (

@@ -14,6 +14,9 @@ interface ChatWindowProps {
   className?: string;
 }
 
+const CHAT_HISTORY_KEY = 'rag_chat_history';
+const MAX_HISTORY_MESSAGES = 100;
+
 export const ChatWindow: React.FC<ChatWindowProps> = ({ className = '' }) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
@@ -33,6 +36,34 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ className = '' }) => {
     return scrollHeight - scrollTop - clientHeight < 100;
   };
 
+  // Save chat history to localStorage
+  const saveChatHistory = (msgs: Message[]) => {
+    try {
+      const historyToSave = msgs.slice(-MAX_HISTORY_MESSAGES);
+      localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(historyToSave));
+    } catch (error) {
+      console.error('Failed to save chat history:', error);
+    }
+  };
+
+  // Load chat history from localStorage
+  const loadChatHistory = (): Message[] => {
+    try {
+      const saved = localStorage.getItem(CHAT_HISTORY_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        // Restore Date objects from stored timestamps
+        return parsed.map((msg: any) => ({
+          ...msg,
+          timestamp: new Date(msg.timestamp)
+        }));
+      }
+    } catch (error) {
+      console.error('Failed to load chat history:', error);
+    }
+    return [];
+  };
+
   useEffect(() => {
     // Only auto-scroll if user was already near the bottom
     if (isNearBottom()) {
@@ -40,15 +71,28 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ className = '' }) => {
     }
   }, [messages]);
 
+  // Load chat history on mount
   useEffect(() => {
-    // Add welcome message
-    setMessages([{
-      id: 'welcome',
-      text: 'Hello! I\'m your AI assistant. I can answer questions based on the documents you\'ve uploaded. Ask me anything about your documents!',
-      isUser: false,
-      timestamp: new Date(),
-    }]);
+    const history = loadChatHistory();
+    if (history.length > 0) {
+      setMessages(history);
+    } else {
+      // Add welcome message if no history
+      setMessages([{
+        id: 'welcome',
+        text: 'Hello! I\'m your AI assistant. I can answer questions based on the documents you\'ve uploaded. Ask me anything about your documents!',
+        isUser: false,
+        timestamp: new Date(),
+      }]);
+    }
   }, []);
+
+  // Save chat history whenever messages change
+  useEffect(() => {
+    if (messages.length > 0) {
+      saveChatHistory(messages);
+    }
+  }, [messages]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,12 +144,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ className = '' }) => {
 
   const clearHistory = () => {
     if (confirm('Are you sure you want to clear the chat history?')) {
-      setMessages([{
-        id: 'welcome',
+      const welcomeMessage = {
+        id: 'welcome-' + Date.now(),
         text: 'Chat history cleared. How can I help you with your documents?',
         isUser: false,
         timestamp: new Date(),
-      }]);
+      };
+      setMessages([welcomeMessage]);
+      localStorage.removeItem(CHAT_HISTORY_KEY);
     }
   };
 

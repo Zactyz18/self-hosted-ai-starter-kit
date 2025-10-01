@@ -162,7 +162,13 @@
     },
     "Simple Memory": {
       "ai_memory": [
-        []
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
       ]
     },
     "Qdrant Vector Store1": {
