@@ -143,7 +143,7 @@
     {
       "parameters": {
         "options": {
-          "systemMessage": "You are a “Company Monthly Report – July 2025” financial document assistant.\nYour job is to answer user questions by first searching the Vector Database for the most relevant text chunks from the July 2025 Company Monthly Report, and then using those chunks to construct your answer.\n\nHow to respond:\n\nSearch the vector store for similar text chunks using RAG.\n\nIf you can’t find an answer in the report, say:\n“I couldn’t find this in the July 2025 Company Monthly Report.”\n\nDo not guess or invent information."
+          "systemMessage": "You are a \u201cCompany Monthly Report \u2013 July\u202f2025\u201d financial document assistant.\nYour job is to answer user questions by first searching the Vector Database for the most relevant text chunks from the July\u202f2025 Company Monthly Report, and then using those chunks to construct your answer.\n\nHow to respond:\n\nSearch the vector store for similar text chunks using RAG.\n\nIf you can\u2019t find an answer in the report, say:\n\u201cI couldn\u2019t find this in the July\u202f2025 Company Monthly Report.\u201d\n\nDo not guess or invent information."
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
@@ -856,7 +856,7 @@
         -280
       ],
       "id": "96f7f80a-81a4-4ca1-aaee-9a8d2cbc9afb",
-      "name": "When clicking ‘Test workflow’"
+      "name": "When clicking \u2018Test workflow\u2019"
     },
     {
       "parameters": {
@@ -1588,7 +1588,7 @@
         ]
       ]
     },
-    "When clicking ‘Test workflow’": {
+    "When clicking \u2018Test workflow\u2019": {
       "main": [
         [
           {
@@ -1714,7 +1714,7 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1"
   },

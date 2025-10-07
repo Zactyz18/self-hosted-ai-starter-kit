@@ -68,7 +68,21 @@ services:
     entrypoint: /bin/sh
     command:
       - "-c"
-      - "n8n import:credentials --input=/demo-data/credentials/current_credentials.json && n8n import:workflow --separate --input=/demo-data/workflows"
+      - |
+        # Wait for database and initialize n8n schema
+        echo "Initializing n8n database schema..."
+        n8n start --tunnel &
+        N8N_PID=$$!
+        sleep 15
+        kill $$N8N_PID 2>/dev/null || true
+        wait $$N8N_PID 2>/dev/null || true
+        
+        # Now import credentials and workflows
+        echo "Importing credentials..."
+        n8n import:credentials --input=/demo-data/credentials/current_credentials.json
+        echo "Importing workflows..."
+        n8n import:workflow --separate --input=/demo-data/workflows
+        echo "Import complete!"
     volumes:
       - n8n_storage:/home/node/.n8n
       - ./n8n/demo-data:/demo-data
