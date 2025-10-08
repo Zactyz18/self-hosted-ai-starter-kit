@@ -146,8 +146,106 @@ INSERT INTO documents (file_id, file_name, file_type, file_size, file_path, proc
 ON CONFLICT (file_id) DO NOTHING;
 */
 
+-- ============================================
+-- RFP ANALYSIS FEATURE TABLES
+-- ============================================
+
+-- Table to store RFP analysis batches
+CREATE TABLE IF NOT EXISTS rfp_analysis_batches (
+    id SERIAL PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    batch_name VARCHAR(255) NOT NULL,
+    status VARCHAR(50) DEFAULT 'queued',              -- queued, processing, completed, failed
+    total_questions INTEGER DEFAULT 25,
+    completed_questions INTEGER DEFAULT 0,
+    document_snapshot JSONB NOT NULL,                 -- Snapshot of documents at batch creation
+    overall_summary TEXT,                             -- Generated summary of all documents
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    started_processing_at TIMESTAMPTZ,
+    completed_at TIMESTAMPTZ,
+    error_message TEXT,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Create indexes for RFP batches
+CREATE INDEX IF NOT EXISTS idx_rfp_batches_user_id ON rfp_analysis_batches(user_id);
+CREATE INDEX IF NOT EXISTS idx_rfp_batches_status ON rfp_analysis_batches(status);
+CREATE INDEX IF NOT EXISTS idx_rfp_batches_created_at ON rfp_analysis_batches(created_at);
+
+-- Table to store predefined RFP analysis questions
+CREATE TABLE IF NOT EXISTS rfp_analysis_questions (
+    id SERIAL PRIMARY KEY,
+    question_text TEXT NOT NULL,
+    question_order INTEGER NOT NULL,                  -- Display order (1-25)
+    category VARCHAR(100),                            -- Optional grouping
+    is_active BOOLEAN DEFAULT true,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create indexes for questions
+CREATE INDEX IF NOT EXISTS idx_rfp_questions_order ON rfp_analysis_questions(question_order);
+CREATE INDEX IF NOT EXISTS idx_rfp_questions_active ON rfp_analysis_questions(is_active);
+
+-- Table to store answers generated for each batch
+CREATE TABLE IF NOT EXISTS rfp_analysis_answers (
+    id SERIAL PRIMARY KEY,
+    batch_id INTEGER NOT NULL,
+    question_id INTEGER NOT NULL,
+    answer_text TEXT NOT NULL,
+    documents_used INTEGER DEFAULT 0,
+    confidence_score DECIMAL(3,2),                    -- Optional 0.00-1.00
+    metadata JSONB,                                   -- Context chunks, sources, etc.
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (batch_id) REFERENCES rfp_analysis_batches(id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES rfp_analysis_questions(id) ON DELETE CASCADE
+);
+
+-- Create indexes for answers
+CREATE INDEX IF NOT EXISTS idx_rfp_answers_batch_id ON rfp_analysis_answers(batch_id);
+CREATE INDEX IF NOT EXISTS idx_rfp_answers_question_id ON rfp_analysis_answers(question_id);
+
+-- Trigger for automatic timestamp updates on rfp_analysis_batches
+DROP TRIGGER IF EXISTS update_rfp_batches_updated_at ON rfp_analysis_batches;
+CREATE TRIGGER update_rfp_batches_updated_at 
+    BEFORE UPDATE ON rfp_analysis_batches 
+    FOR EACH ROW 
+    EXECUTE FUNCTION update_updated_at_column();
+
+-- Seed the 25 RFP analysis questions
+INSERT INTO rfp_analysis_questions (question_text, question_order, category, is_active) VALUES
+('What is the bid or request for proposal number?', 1, 'General Information', true),
+('What is the due date and time in which the bid or proposal is due?', 2, 'General Information', true),
+('How should questions be submitted?', 3, 'Submission Requirements', true),
+('When is the award date for this bid or proposal?', 4, 'General Information', true),
+('What information can you tell me about awardees?', 5, 'Award Information', true),
+('What products, furniture, and specifications are requested in the bid or proposal? (includes original questions about products, furniture lists, and furniture specifications such as page references)', 6, 'Products & Services', true),
+('Are any services requested in this bid or proposal?', 7, 'Products & Services', true),
+('What is the term of this bid or proposal, including if the bid is won?', 8, 'Contract Terms', true),
+('Is there any request for information on pricing or discounts in the bid or proposal?', 9, 'Financial', true),
+('Are there any invoicing requirements?', 10, 'Financial', true),
+('Is there any delivery or freight information in this bid or proposal?', 11, 'Logistics', true),
+('Is there any information regarding purchasers?', 12, 'General Information', true),
+('Is there any information regarding price updates in this bid or proposal?', 13, 'Financial', true),
+('What are the payment terms in this bid or proposal?', 14, 'Financial', true),
+('Is there any information regarding the use of credit cards in this bid or proposal?', 15, 'Financial', true),
+('Is there any information regarding reporting in this bid or proposal?', 16, 'Compliance & Reporting', true),
+('Are there any administrative or service fees mentioned in this bid or proposal, including non-administrative service fees?', 17, 'Financial', true),
+('Are there any at-risk clauses in this bid or proposal?', 18, 'Legal & Risk', true),
+('How should bids/proposals be submitted?', 19, 'Submission Requirements', true),
+('How many projects are in the bid or proposal?', 20, 'General Information', true),
+('Is there any information regarding the evaluation of products in this bid or proposal?', 21, 'Evaluation', true),
+('Is there any information regarding warranty in this bid or proposal?', 22, 'Contract Terms', true),
+('Is there any mention of an external procurement process in this bid or proposal?', 23, 'Process', true),
+('What is the estimated revenue for this bid or proposal?', 24, 'Financial', true),
+('What attachments are required for this bid or proposal?', 25, 'Submission Requirements', true)
+ON CONFLICT DO NOTHING;
+
 -- Grant permissions to n8n user
 GRANT ALL PRIVILEGES ON TABLE documents TO pdfai;
 GRANT ALL PRIVILEGES ON TABLE document_chunks TO pdfai;
 GRANT ALL PRIVILEGES ON TABLE upload_sessions TO pdfai;
+GRANT ALL PRIVILEGES ON TABLE rfp_analysis_batches TO pdfai;
+GRANT ALL PRIVILEGES ON TABLE rfp_analysis_questions TO pdfai;
+GRANT ALL PRIVILEGES ON TABLE rfp_analysis_answers TO pdfai;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO pdfai; 

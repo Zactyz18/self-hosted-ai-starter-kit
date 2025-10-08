@@ -4,9 +4,11 @@ import { getDocuments, deleteDocument, type Document } from '../services/api';
 interface DocumentListProps {
   refreshTrigger: number;
   onDeleteSuccess: () => void;
+  onRefresh?: () => void;
+  disableDelete?: boolean;
 }
 
-export const DocumentList: React.FC<DocumentListProps> = ({ refreshTrigger, onDeleteSuccess }) => {
+export const DocumentList: React.FC<DocumentListProps> = ({ refreshTrigger, onDeleteSuccess, onRefresh, disableDelete = false }) => {
   const [documents, setDocuments] = useState<Document[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -31,9 +33,19 @@ export const DocumentList: React.FC<DocumentListProps> = ({ refreshTrigger, onDe
     } finally {
       setIsLoading(false);
     }
+    
+    // Notify parent that documents were refreshed
+    if (onRefresh) {
+      onRefresh();
+    }
   };
 
   const handleDelete = async (file_id: string, fileName: string) => {
+    if (disableDelete) {
+      alert('Document deletion is disabled while an RFP analysis is processing.');
+      return;
+    }
+
     if (!confirm(`Are you sure you want to delete "${fileName}"? This action cannot be undone.`)) {
       return;
     }
@@ -210,8 +222,8 @@ export const DocumentList: React.FC<DocumentListProps> = ({ refreshTrigger, onDe
                       <span>•</span>
                       <span>{doc.chunksCreated} chunks</span>
                       <span>•</span>
-                      <span className="capitalize">
-                        {doc.fileType?.split('/')[1]?.toUpperCase() || 'UNKNOWN'}
+                      <span className="uppercase">
+                        {doc.fileType?.split('/')[1]?.toUpperCase() || doc.fileType?.toUpperCase() || 'UNKNOWN'}
                       </span>
                     </div>
                     <div className="flex items-center space-x-2 mt-2">
@@ -237,15 +249,15 @@ export const DocumentList: React.FC<DocumentListProps> = ({ refreshTrigger, onDe
                 
                 <button
                   onClick={() => handleDelete(doc.file_id, doc.fileName)}
-                  disabled={deletingId === doc.file_id}
+                  disabled={deletingId === doc.file_id || disableDelete}
                   className={`
                     p-2 rounded-md transition-colors
-                    ${deletingId === doc.file_id
-                      ? 'bg-slate-100 cursor-not-allowed'
+                    ${deletingId === doc.file_id || disableDelete
+                      ? 'bg-slate-100 cursor-not-allowed text-slate-300'
                       : 'text-slate-400 hover:text-red-500 hover:bg-red-50'
                     }
                   `}
-                  title="Delete document"
+                  title={disableDelete ? "Deletion disabled during analysis" : "Delete document"}
                 >
                   {deletingId === doc.file_id ? (
                     <div className="w-5 h-5 border-2 border-slate-400 border-t-transparent rounded-full animate-spin"></div>

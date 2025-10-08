@@ -1,0 +1,1243 @@
+{
+  "name": "RFP Analysis Processor",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds"
+            }
+          ]
+        }
+      },
+      "id": "1bc9d1ae-eba2-4fd1-bd89-1310fd5a7359",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -880,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "rfp_analysis_batches",
+          "mode": "list",
+          "cachedResultName": "rfp_analysis_batches"
+        },
+        "limit": 1,
+        "where": {
+          "values": [
+            {
+              "column": "status",
+              "value": "queued"
+            }
+          ]
+        },
+        "sort": {
+          "values": [
+            {
+              "column": "created_at"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bbfca80e-48ff-4428-a1a3-2b9a24f06253",
+      "name": "Get Next Queued Batch",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        -440,
+        100
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LrxOuwzrCu6IZ2aW",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "batch-exists",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b127c8bd-e5d6-44d4-88fd-11726875c1f7",
+      "name": "Check if Batch Exists",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.1,
+      "position": [
+        -220,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "rfp_analysis_questions",
+          "mode": "list",
+          "cachedResultName": "rfp_analysis_questions"
+        },
+        "where": {
+          "values": [
+            {
+              "column": "is_active",
+              "value": "true"
+            }
+          ]
+        },
+        "sort": {
+          "values": [
+            {
+              "column": "question_order"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f7c8e796-11b1-4d53-86ce-608192c7a510",
+      "name": "Get All Active Questions",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        220,
+        0
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LrxOuwzrCu6IZ2aW",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://n8n:5678/webhook/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": \"{{ $json.question_text }}\",\n  \"user_id\": \"{{ $('Get Next Queued Batch').item.json.user_id }}\"\n}",
+        "options": {}
+      },
+      "id": "e4e9bada-9294-494d-81b5-d41ef500d581",
+      "name": "Call RAG Chat Workflow",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "rfp_analysis_answers",
+          "mode": "list",
+          "cachedResultName": "rfp_analysis_answers"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "batch_id": "={{ $('Postgres').item.json.id }}",
+            "question_id": "={{ $('Get All Active Questions').item.json.id }}",
+            "answer_text": "={{ $json.message }}",
+            "documents_used": "={{ $json.meta.documentsUsed }}",
+            "created_at": "={{  $now }}",
+            "confidence_score": 0
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "batch_id",
+              "displayName": "batch_id",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "question_id",
+              "displayName": "question_id",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "answer_text",
+              "displayName": "answer_text",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "documents_used",
+              "displayName": "documents_used",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence_score",
+              "displayName": "confidence_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "metadata",
+              "displayName": "metadata",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "object",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "f6040cd6-9324-47d2-a406-a903f935bafe",
+      "name": "Save Answer to Database",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        760,
+        0
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LrxOuwzrCu6IZ2aW",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "=UPDATE rfp_analysis_batches \nSET completed_questions = completed_questions + 1 \nWHERE id = {{ $('Get Next Queued Batch').item.json.id }}",
+        "options": {}
+      },
+      "id": "f54bb696-e157-479c-b60d-76052e75bb20",
+      "name": "Update Progress Counter",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1000,
+        0
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LrxOuwzrCu6IZ2aW",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://n8n:5678/webhook/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": \"Please provide a comprehensive summary of all the uploaded documents, including their main topics, key information, and overall purpose.\",\n  \"user_id\": \"{{ $('Get Next Queued Batch').item.json.user_id }}\"\n}",
+        "options": {}
+      },
+      "id": "570fb485-6029-42ea-86ba-e85c36400697",
+      "name": "Generate Overall Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1880,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE rfp_analysis_batches\nSET \n  overall_summary = $1,\n  status = 'completed',\n  completed_at = NOW()\nWHERE id = {{ $('Get Next Queued Batch').item.json.id }};\n",
+        "options": {
+          "queryReplacement": "={{ [$json.message] }}"
+        }
+      },
+      "id": "6d04e6f5-b567-4bfd-affd-5a29f8f30bc2",
+      "name": "Update Batch Complete",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2020,
+        260
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LrxOuwzrCu6IZ2aW",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "rfp_analysis_batches",
+          "mode": "list",
+          "cachedResultName": "rfp_analysis_batches"
+        },
+        "limit": 1,
+        "where": {
+          "values": [
+            {
+              "column": "status",
+              "value": "processing"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -700,
+        -260
+      ],
+      "id": "8d2239f9-e0db-46dd-a0ed-0625f8831585",
+      "name": "ensure nothing processing",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "LrxOuwzrCu6IZ2aW",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "has-documents",
+              "leftValue": "={{ $json.file_path }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -540,
+        -260
+      ],
+      "id": "4dda6f7c-9643-4fb3-8e6c-5cfd9dc4f193",
+      "name": "anything processing?"
+    },
+    {
+      "parameters": {},
+      "id": "6fe383c4-88fc-4464-a39e-d6f87509f06e",
+      "name": "No Batch - Stop",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        0,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "rfp_analysis_batches",
+          "mode": "list",
+          "cachedResultName": "rfp_analysis_batches"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "started_processing_at": "={{ $now }}",
+            "status": "processing",
+            "id": "={{ $json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "batch_name",
+              "displayName": "batch_name",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_questions",
+              "displayName": "total_questions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "completed_questions",
+              "displayName": "completed_questions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "document_snapshot",
+              "displayName": "document_snapshot",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "object",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "overall_summary",
+              "displayName": "overall_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "started_processing_at",
+              "displayName": "started_processing_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "completed_at",
+              "displayName": "completed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -40,
+        0
+      ],
+      "id": "f045af93-d546-4a07-bfad-25ca49465aa2",
+      "name": "Postgres",
+      "credentials": {
+        "postgres": {
+          "id": "LrxOuwzrCu6IZ2aW",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "rfp_analysis_batches",
+          "mode": "list",
+          "cachedResultName": "rfp_analysis_batches"
+        },
+        "limit": 1,
+        "where": {
+          "values": [
+            {
+              "column": "id",
+              "value": "={{ $('Get Next Queued Batch').item.json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1220,
+        0
+      ],
+      "id": "76809a33-37cc-458c-bd2f-8442b0046502",
+      "name": "Check Status",
+      "credentials": {
+        "postgres": {
+          "id": "LrxOuwzrCu6IZ2aW",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a6459a6b-ea31-44d7-8f3e-080cb2b55086",
+              "leftValue": "={{ $json.completed_questions }}",
+              "rightValue": 25,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        0
+      ],
+      "id": "2ed7f714-f125-4769-b6d5-0db671d5e144",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        -360
+      ],
+      "id": "92937c3f-a749-4ce4-a2c0-c3da037843ba",
+      "name": "When clicking ‘Test workflow’"
+    }
+  ],
+  "pinData": {
+    "Schedule Trigger": [
+      {
+        "json": {
+          "timestamp": "2025-10-07T16:29:30.077-04:00",
+          "Readable date": "October 7th 2025, 4:29:30 pm",
+          "Readable time": "4:29:30 pm",
+          "Day of week": "Tuesday",
+          "Year": "2025",
+          "Month": "October",
+          "Day of month": "07",
+          "Hour": "16",
+          "Minute": "29",
+          "Second": "30",
+          "Timezone": "America/New_York (UTC-04:00)"
+        }
+      }
+    ],
+    "Check Status": [
+      {
+        "json": {
+          "id": 3,
+          "user_id": "cmggqhlat0000p801y7r4b5ws",
+          "batch_name": "with docuemnts and chunks",
+          "status": "processing",
+          "total_questions": 25,
+          "completed_questions": 25,
+          "document_snapshot": [
+            {
+              "id": 6,
+              "fileId": "1759868680491_232448_5_RFP_R10_1176_Furniture_pdf",
+              "fileName": "5-RFP R10-1176 Furniture.pdf",
+              "fileSize": 232448,
+              "fileType": "pdf",
+              "uploadTime": "2025-10-07T20:24:40.544Z",
+              "vectorCount": 0,
+              "chunksCreated": 96
+            },
+            {
+              "id": 7,
+              "fileId": "1759868683942_625664_3_RFP_R10_1176_Furniture_pdf",
+              "fileName": "3-RFP R10-1176 Furniture.pdf",
+              "fileSize": 625664,
+              "fileType": "pdf",
+              "uploadTime": "2025-10-07T20:24:44.001Z",
+              "vectorCount": 0,
+              "chunksCreated": 224
+            },
+            {
+              "id": 8,
+              "fileId": "1759868690272_519168_2_RFP_R10_1176_Furniture_pdf",
+              "fileName": "2-RFP R10-1176 Furniture.pdf",
+              "fileSize": 519168,
+              "fileType": "pdf",
+              "uploadTime": "2025-10-07T20:24:50.329Z",
+              "vectorCount": 0,
+              "chunksCreated": 197
+            }
+          ],
+          "overall_summary": null,
+          "created_at": "2025-10-07T20:29:14.832Z",
+          "started_processing_at": "2025-10-07T20:29:30.280Z",
+          "completed_at": null,
+          "error_message": null,
+          "updated_at": "2025-10-07T20:29:45.014Z"
+        }
+      }
+    ],
+    "Get Next Queued Batch": [
+      {
+        "json": {
+          "id": 3,
+          "user_id": "cmggqhlat0000p801y7r4b5ws",
+          "batch_name": "with docuemnts and chunks",
+          "status": "queued",
+          "total_questions": 25,
+          "completed_questions": 0,
+          "document_snapshot": [
+            {
+              "id": 6,
+              "fileId": "1759868680491_232448_5_RFP_R10_1176_Furniture_pdf",
+              "fileName": "5-RFP R10-1176 Furniture.pdf",
+              "fileSize": 232448,
+              "fileType": "pdf",
+              "uploadTime": "2025-10-07T20:24:40.544Z",
+              "vectorCount": 0,
+              "chunksCreated": 96
+            },
+            {
+              "id": 7,
+              "fileId": "1759868683942_625664_3_RFP_R10_1176_Furniture_pdf",
+              "fileName": "3-RFP R10-1176 Furniture.pdf",
+              "fileSize": 625664,
+              "fileType": "pdf",
+              "uploadTime": "2025-10-07T20:24:44.001Z",
+              "vectorCount": 0,
+              "chunksCreated": 224
+            },
+            {
+              "id": 8,
+              "fileId": "1759868690272_519168_2_RFP_R10_1176_Furniture_pdf",
+              "fileName": "2-RFP R10-1176 Furniture.pdf",
+              "fileSize": 519168,
+              "fileType": "pdf",
+              "uploadTime": "2025-10-07T20:24:50.329Z",
+              "vectorCount": 0,
+              "chunksCreated": 197
+            }
+          ],
+          "overall_summary": null,
+          "created_at": "2025-10-07T20:29:14.832Z",
+          "started_processing_at": null,
+          "completed_at": null,
+          "error_message": null,
+          "updated_at": "2025-10-07T20:29:14.832Z"
+        }
+      }
+    ],
+    "Generate Overall Summary": [
+      {
+        "json": {
+          "success": true,
+          "message": "The uploaded documents primarily consist of a Request for Proposal (RFP) related to furniture procurement and services. The documents outline detailed requirements and expectations for potential contractors, including company profiles, capabilities, sales volume, compliance with pricing and contract terms, and safety records. They also cover operational details like product pickup and delivery timelines, reporting capabilities, and geographic service limitations. Furthermore, mandatory affirmative action language is included, emphasizing non-discrimination during contract performance. The overall purpose of the documents is to solicit comprehensive vendor proposals that meet specified criteria to facilitate a master agreement for furniture supply and related services.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      }
+    ],
+    "Call RAG Chat Workflow": [
+      {
+        "json": {
+          "success": true,
+          "message": "The bid or request for proposal number is R10-1176.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The bid or proposal is due by 2:00 pm Central Daylight Time (CDT) on April 17, 2025. No proposals submitted after the submittal time and deadline will be considered. Proposals must be submitted in the Bonfire portal completed by the deadline. Region 10 ESC is not responsible for technical difficulties encountered when uploading the response and will not accept proposals or additions to received proposals after the specified deadline.",
+          "meta": {
+            "documentsUsed": 1,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "Questions regarding the solicitation must be submitted in the Bonfire procurement application. All questions and answers will be posted there for respondents to access.",
+          "meta": {
+            "documentsUsed": 1,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The award date for this bid or proposal is June 18, 2025, as indicated in the Calendar of Events section.",
+          "meta": {
+            "documentsUsed": 1,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The information about awardees indicates that responses not in the competitive range are unacceptable and do not receive further award consideration. Vendors who respond with value that separates them from others within the competitive range may be considered for an exclusive award to a single supplier. Vendors who do not submit a signed contract signature page will be eliminated from consideration. Performance and support of the contract, as well as competitiveness, will determine the success of the awarded supplier(s). Multiple awards may be made, and the successful vendor(s) discount and pricing schedule apply regardless of business volume under the contract.",
+          "meta": {
+            "documentsUsed": 1,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The bid or proposal requests products and services in current production and marketed to the general public and education/government agencies as of the proposal submission date. If a product or model is discontinued, vendors may substitute a new product or model that meets or exceeds the specifications and performance of the discontinued model, maintaining at least the same discount (Pages 288-292).\n\nThe proposal is specifically for Furniture and Storage Related Products and Services (Page 1 of 17). Vendors are expected to provide a comprehensive list of goods, products, and/or materials used, including those produced in the United States upon request (Page 798-803).\n\nVendors must submit proposals including documentation that their proposed goods, materials, or equipment are substantially equivalent to the Design Guides, focusing on quality, workmanship, economy of operation, and suitability for the intended purpose (Pages 454-460).\n\nPricing must be entered into the Attachment B Excel template provided with the RFP documents (Page 37-44 and referenced again on Pages 70-75 of one document and 73-86 of another).\n\nThe proposal includes submission of various forms such as Proposal Form 1 (Attachment B - Pricing) (Pages 37-44).\n\nFurniture specifications include strict adherence to product specifications when noted \"no substitutions\" are permitted, and vendors must comply with the true intent of those specifications (Pages 441-446).\n\nOverall, the bid seeks furniture and storage related products and services that conform to specified standards and procurement protocols with an emphasis on equivalency to design guides and proper documentation, pricing submission, and compliance with no substitution clauses where applicable.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "Yes, services are requested in this bid or proposal. The scope includes services such as installation management, furniture reconfiguration and moves, asset management and inventory, decommissioning services, restoration and refurbishment, disaster recovery, and options for rental or leasing. Additionally, the proposal covers a comprehensive offering of furniture and storage-related products and services, including consulting and other capabilities that respondents can provide.",
+          "meta": {
+            "documentsUsed": 1,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The term related to the bid or proposal, including if the bid is won, includes a firm pricing period of 120 days following the proposal opening date during which withdrawal of proposals is not allowed. After award, the contract effective date is specified (e.g., 07/01/2025), and the awarded proposal results in purchase orders properly issued and reviewed. If an additional agreement is needed by the vendor, it must be included with the proposal. Pricing and discounts apply as per the awarded contract regardless of volume, and multiple awards can be made. The contract is finalized with a signed contract signature page from the vendor. The contract also allows compensation for work accepted if the contract is terminated for the convenience of the participating agency. These details reflect the binding nature and terms of the bid and resultant contract if awarded.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The bid or proposal requests information on pricing and discounts. Specifically, it asks for proposed pricing that offers better value and lower prices than usual for government agencies or school districts. Respondents should provide a complete cost proposal including competitive pricing for all products and services, and include any administrative fees. The proposal encourages listing any additional rebates, discounts off list, delivery size incentives, or other price discounts not already provided. Respondents are also encouraged to offer extra discounts for one-time large single orders. Pricing may be presented as line item pricing or a percentage discount from a verifiable catalog or price list, with pricing audits being part of the requirements.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The documents mention invoicing requirements related to the payment methods and invoicing process accepted by the vendor, including the overall process for agencies to make payments. It is noted that no delivery charges shall be added to invoices except when express delivery is authorized and substituted on orders. Additionally, the vendor is responsible for submitting properly completed invoices and must comply with tax laws as applicable. There is also a requirement for the vendor to submit monthly sales reports compiled from program participants under the Master Agreement. Specific details about invoicing methods and payment processes are to be defined by the vendor and submitted with the proposal.",
+          "meta": {
+            "documentsUsed": 2,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "Yes, there is delivery and freight information in the bid or proposal. It includes details such as delivery provisions, shipping instructions, responsibility for supplies, and charges related to freight and delivery. For example, materials must be delivered to the designated delivery point, labeled and tagged properly, and delivered within specified timeframes. All deliveries are freight prepaid, F.O.B. destination unless otherwise stated. Vendors are responsible for paying shipping costs for returned defective or incorrect materials. Additional charges for express delivery may be added only when authorized. Also, the pricing offered should include freight unless clearly stated otherwise.",
+          "meta": {
+            "documentsUsed": 1,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The documents contain information regarding purchasers primarily in the context of Participating Public Agencies. These agencies benefit from cooperative purchasing agreements, which allow them to directly purchase goods and services from successful vendors without the need for multiple competitive solicitations. There are references to terms like \"piggybacking,\" \"cooperative purchasing,\" and \"joint powers,\" indicating administrative and legal frameworks that facilitate such purchases. The agreements also highlight benefits such as pricing based on aggregate spending and administrative support by entities like Equalis Group. Additionally, delivery provisions specify that vendors shall deliver materials purchased to the participating members issuing purchase orders.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "Yes, there is information regarding price updates in the bid or proposal. Price increases must be supported by manufacturer documentation or a formal cost justification letter. Vendors are required to honor previous prices for thirty (30) days after approval and written notification. All price changes must be provided to Region 10 ESC using the same format as the original contract and must be approved by Region 10 ESC. No payment for additional materials or services beyond the contract amount will be made without prior approval. Vendors must keep pricing up to date and on file. Additionally, vendors must offer any published price reductions during the contract period.",
+          "meta": {
+            "documentsUsed": 2,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The payment terms in the bid or proposal include that all deliveries shall be freight prepaid, F.O.B. destination and included in all pricing offered unless otherwise stated in writing. No delivery charges shall be added except when express delivery is authorized, where the difference in charges may be added. The contractor agrees to pay subcontractors in a timely manner, and failure to do so may lead to suspension or termination of the contract. Before releasing final retained amounts, verified statements from all subcontractors and material suppliers must be provided to show full payment. Payment methods and invoicing processes are defined but unspecified in detail in the retrieved content. Additionally, competitive pricing and the ability for customers to verify contract pricing are factors mentioned related to payment terms.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The documents mention payment methods and invoicing processes to be defined by the respondent, including how agencies will make payments, but there is no direct or explicit information about the use of credit cards in the bid or proposal.",
+          "meta": {
+            "documentsUsed": 2,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "Yes, there is information regarding reporting in the bid or proposal. Specifically, in Appendix A: Winning Supplier Reporting Requirements, the winning supplier must electronically provide Equalis with a detailed line-item monthly report showing the dollar volume of all member Products & Services sales under the contract for the previous month. These reports must be sent via email to Reporting@EqualisGroup.org and are due on the fifteenth of each month. Additionally, there is a mention of Article 8 – Billing and Reporting, which likely contains further details on reporting. Other references relate to disclosure of reportable contributions and affirmative action reports, indicating broader reporting and compliance requirements.",
+          "meta": {
+            "documentsUsed": 2,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "Yes, the bid or proposal mentions administrative fees. The vendor agrees to pay administrative fees to Equalis Group as specified in the Equalis Group Administration Agreement. Pricing submitted shall include the required administrative fee, which is normally calculated as a percentage of the total winning supplier revenue invoiced to program participants. This administrative fee is typically between 2% to 3% of spend for agencies accessing products and services under the Master Agreement. There are also provisions for case-by-case administrative fee adjustments where the fee may be reduced to win competitive opportunities. Additionally, all administrative fees not paid when due shall bear interest until paid in full. Non-administrative service fees are not explicitly mentioned in the retrieved text.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The bid or proposal includes a \"funding out\" clause applicable to contracts exceeding one year, which is a type of at-risk clause. This clause allows for the possibility that funding may not be available for the entire duration of the contract. There is also mention of a changes clause recommended by FEMA that allows for alterations in method, price, or schedule of work without breaching the contract. These clauses introduce certain risks related to contract continuation and modifications. No other explicit at-risk clauses were identified in the documents reviewed.",
+          "meta": {
+            "documentsUsed": 2,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "Bids/proposals should be submitted electronically as directed in the Bonfire procurement application. Scanned submissions are acceptable where PDF files are requested. It is the responsibility of the vendor to ensure that the company submitting a proposal, along with appropriate contact information, is on file with Region 10 ESC for receiving any addenda. Proposals received prior to the submittal deadline will be kept secure and unopened, and no proposals submitted after the deadline will be considered. Questions regarding the solicitation must also be submitted in the Bonfire procurement application, where all questions and answers will be posted. Additionally, a proposal may be amended up to the time of opening by amending the proposal submitted in the Bonfire procurement application, and withdrawal of proposals prior to the opening date is permitted but not allowed for 120 days following the opening. Pricing will remain firm for 120 days from the opening.",
+          "meta": {
+            "documentsUsed": 1,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "I couldn't find the specific number of projects in the bid or proposal in the uploaded documents.",
+          "meta": {
+            "documentsUsed": 2,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "Yes, there is information regarding the evaluation of products in this bid or proposal. Specifically, the evaluation considers whether the proposed goods, materials, or equipment are substantially equivalent to the Design Guides, taking into account quality, workmanship, economy of operation, and suitability for the intended purpose. The Region 10 ESC will evaluate the products and services based on coverage of products, ability to meet scope needs, and competitive pricing, with products/pricing constituting 30 points of the evaluation criteria. Proposals must include all documentation required for evaluation and must be for products currently in production or properly substituted if discontinued.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "Yes, there is information regarding warranty in the bid or proposal documents. The documents state that all supplies, equipment, and services shall include the manufacturer's minimum standard warranty and one (1) year labor warranty unless otherwise agreed to in writing. Additionally, there is a mention that vendors warrant and guarantee that title for all work, materials, and equipment shall pass to the Member upon final acceptance. The proposal also prefers that contractors have maintenance facilities and support systems available for servicing and repair, either directly or through a third party. Furthermore, there is a prompt to outline any warranty programs offered, including term length and coverage details, indicating warranty is a component considered in the proposal process.",
+          "meta": {
+            "documentsUsed": 2,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The bid or proposal mentions compliance with applicable state procurement statutes and refers to a procurement process. It indicates that contracts are awarded by a governmental entity, Region 10 ESC, and are available for use by various public and private entities compliant with their state procurement laws. Additionally, it mentions that any award under this procurement process is not exclusive, and participating agencies may purchase goods and services from other offerors when in their best interest. However, there is no explicit detailed description of an \"external procurement process\" specifically named as such in the text chunks reviewed.",
+          "meta": {
+            "documentsUsed": 3,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The estimated annual volume for this contract is projected to be over $100 million by the third year of the contract. This estimate is provided solely as an aid to contract vendors in preparing proposals, and actual performance will depend on factors such as the awarded supplier's competitiveness, performance, and contract support. Additionally, Region 10 ESC anticipates a substantial number of participating members entering into contracts from this solicitation but does not guarantee quantities or contract usage.",
+          "meta": {
+            "documentsUsed": 1,
+            "hasContext": true
+          }
+        }
+      },
+      {
+        "json": {
+          "success": true,
+          "message": "The attachments required for this bid or proposal include the following documents as part of the Proposal Submission and Required Bid Forms found in Section 2:\n- Proposal Form 1: Attachment B - Pricing (provided separately in a Microsoft Excel file and required to complete your price proposal)\n- Proposal Form 2: Questionnaire & Evaluation Criteria\n- Proposal Form 3: Certifications and Licenses\n- Proposal Form 4: Clean Air and Water Act\n- Proposal Form 5: Debarment Notice\n- Proposal Form 6: Lobbying Certification\n- Proposal Form 7: Contractor Certification Requirements\n- Proposal Form 8: Antitrust Certification Statements\n- Proposal Form 9: Implementation of House Bill 1295\n\nAdditionally, the RFP includes these sections and attachments:\n- Section One: Part A - Introduction and Scope; Part B - Instructions to Respondents and Award Process\n- Section Two: Proposal Submission and Required Forms\n- Section Three: Part A - Vendor Contract and General Terms and Conditions; Attachment A - Equalis Group Administrative Agreement; Attachment C - State Notices\n\nPricing should be entered in the Attachment B Excel form provided in this RFP packet. Vendor responses are limited to 100 total pages (not including Attachment B Pricing Excel price sheet).",
+          "meta": {
+            "documentsUsed": 2,
+            "hasContext": true
+          }
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "ensure nothing processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Next Queued Batch": {
+      "main": [
+        [
+          {
+            "node": "Check if Batch Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Batch Exists": {
+      "main": [
+        [
+          {
+            "node": "Postgres",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Batch - Stop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call RAG Chat Workflow": {
+      "main": [
+        [
+          {
+            "node": "Save Answer to Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Answer to Database": {
+      "main": [
+        [
+          {
+            "node": "Update Progress Counter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Overall Summary": {
+      "main": [
+        [
+          {
+            "node": "Update Batch Complete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ensure nothing processing": {
+      "main": [
+        [
+          {
+            "node": "anything processing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "anything processing?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Get Next Queued Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres": {
+      "main": [
+        [
+          {
+            "node": "Get All Active Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Active Questions": {
+      "main": [
+        [
+          {
+            "node": "Call RAG Chat Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Progress Counter": {
+      "main": [
+        [
+          {
+            "node": "Check Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Status": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Generate Overall Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Next Queued Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b71bb039-ccc3-47be-adc5-78db5c6bcae8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f07f836cac22cad92e5e5eaae0fd8126a9218c771c9e8519790581de3bb2e0e0"
+  },
+  "id": "9nuSN0VmiBTBYGbp",
+  "tags": []
+}

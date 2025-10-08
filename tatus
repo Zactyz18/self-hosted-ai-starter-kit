@@ -1,0 +1,10 @@
+* [33m308bab7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/generate-RFP-analysis[m[33m)[m Remove node_modules from tracking and update gitignore
+* [33m4798d99[m Add RFP analysis feature with database schema, frontend integration, and API endpoints
+* [33m010beda[m[33m ([m[1;31morigin/feature/generate-RFP-analysis[m[33m, [m[1;32mmain[m[33m)[m Refactor Docker Compose entrypoint to initialize n8n database schema before importing credentials and workflows. Update RAG_SMPLE.json to correct formatting issues and activate the workflow.
+* [33m834462a[m Update Docker Compose to include .env file in frontend, enhance authentication with Google and Microsoft OAuth, and modify workflows for user_id handling in document processing. Update TODO list with new tasks.
+* [33ma39fec0[m added multitenancy to frontend (recreated in next.js).
+* [33m89303d6[m Update TODO list with new tasks and completed items; modify workflows for document processing, including adjustments to file handling and response formatting in RAG Chat workflow.
+* [33m6f820d8[m Update pgAdmin version and adjust Nginx configuration for redirection; modify workflows for Qdrant integration and document processing
+* [33m350077e[m initial
+* [33mbb70a9c[m Add contributing document (#84)
+* [33m02ac5dc[m Move `.env` file and simplify setup on mac (#68)

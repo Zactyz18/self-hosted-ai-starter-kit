@@ -415,7 +415,7 @@
       "name": "Postgres",
       "credentials": {
         "postgres": {
-          "id": "z49ainMq5BXxCiVz",
+          "id": "LrxOuwzrCu6IZ2aW",
           "name": "Postgres account"
         }
       }
@@ -615,7 +615,7 @@
       "name": "Update Status",
       "credentials": {
         "postgres": {
-          "id": "z49ainMq5BXxCiVz",
+          "id": "LrxOuwzrCu6IZ2aW",
           "name": "Postgres account"
         }
       }
@@ -656,7 +656,7 @@
       "alwaysOutputData": true,
       "credentials": {
         "postgres": {
-          "id": "z49ainMq5BXxCiVz",
+          "id": "LrxOuwzrCu6IZ2aW",
           "name": "Postgres account"
         }
       }
@@ -713,7 +713,8 @@
           "mappingMode": "defineBelow",
           "value": {
             "processing_status": "completed",
-            "file_id": "={{ $('Has Documents?').item.json.file_id }}"
+            "file_id": "={{ $json.file_id[0] }}",
+            "chunks_created": "={{ $json.file_id.length }}"
           },
           "matchingColumns": [
             "file_id"
@@ -806,7 +807,7 @@
               "display": true,
               "type": "number",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
               "id": "vector_count",
@@ -857,6 +858,16 @@
               "type": "dateTime",
               "canBeUsedToMatch": true,
               "removed": true
+            },
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
             }
           ],
           "attemptToConvertTypes": false,
@@ -867,14 +878,14 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
-        1960,
+        2500,
         -100
       ],
       "id": "6fba1117-b808-40ac-a4d2-94a6300f4df6",
       "name": "Update Status1",
       "credentials": {
         "postgres": {
-          "id": "z49ainMq5BXxCiVz",
+          "id": "LrxOuwzrCu6IZ2aW",
           "name": "Postgres account"
         }
       }
@@ -919,15 +930,3425 @@
       ],
       "id": "c1afe321-2634-4344-9f28-d4a5657849c3",
       "name": "DOCX to Text"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "metadata.file_id"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2060,
+        -380
+      ],
+      "id": "ed9bcfc9-c956-45b4-a070-211a08124fe0",
+      "name": "Aggregate"
     }
   ],
-  "pinData": {},
+  "pinData": {
+    "Every 30 Seconds": [
+      {
+        "json": {
+          "timestamp": "2025-10-07T16:00:00.011-04:00",
+          "Readable date": "October 7th 2025, 4:00:00 pm",
+          "Readable time": "4:00:00 pm",
+          "Day of week": "Tuesday",
+          "Year": "2025",
+          "Month": "October",
+          "Day of month": "07",
+          "Hour": "16",
+          "Minute": "00",
+          "Second": "00",
+          "Timezone": "America/New_York (UTC-04:00)"
+        }
+      }
+    ],
+    "Postgres": [
+      {
+        "json": {
+          "id": 5,
+          "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+          "file_name": "2-RFP R10-1176 Furniture.pdf",
+          "file_type": "pdf",
+          "file_size": 519168,
+          "file_path": "/app/uploads/1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+          "upload_time": "2025-10-07T19:59:42.858Z",
+          "processing_status": "uploaded",
+          "chunks_created": 0,
+          "vector_count": 0,
+          "error_message": null,
+          "metadata": null,
+          "created_at": "2025-10-07T19:59:42.857Z",
+          "updated_at": "2025-10-07T19:59:42.857Z",
+          "user_id": "cmggqhlat0000p801y7r4b5ws"
+        }
+      }
+    ],
+    "Qdrant Vector Store2": [
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 10
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 1 of 32\nud\nREQUEST FOR PROPOSAL #R10-1176 FOR:\nFURNITURE AND STORAGE RELATED\nPRODUCTS AND SERVICES\nMarch 7, 2025\nSection Three:\nPart A – Vendor Contract and Signature Form\nAttachment A – Equalis Group Administrative Agreement\nAttachment C – State Notices"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 12,
+                "to": 15
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 2 of 32\nSECTION THREE: PART A – VENDOR CONTRACT AND GENERAL TERMS AND CONDITIONS ................................ 3\nVENDOR CONTRACT AND SIGNATURE FORM ................................................................................................... 3\n1. ARTICLE 1 – GENERAL TERMS AND CONDITIONS ...................................................................................... 3"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 16,
+                "to": 18
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "2. ARTICLE 2 – ANTICIPATED TERM OF AGREEMENT ....................................................................................... 4\n3. ARTICLE 3 – REPRESENTATIONS AND COVENANTS ...................................................................................... 4\n4. ARTICLE 4 – FORMATION OF CONTRACT ...................................................................................................... 4"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 19,
+                "to": 21
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "5. ARTICLE 5 – TERMINATION OF CONTRACT ................................................................................................... 5\n6. ARTICLE 6 – LICENSES ................................................................................................................................... 6\n7. ARTICLE 7 – DELIVERY PROVISIONS .............................................................................................................. 6"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 22,
+                "to": 24
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "8. ARTICLE 8 – BILLING AND REPORTING .......................................................................................................... 7\n9. ARTICLE 9 – PRICING ...................................................................................................................................... 7\n10. ARTICLE 10 – PRICING AUDIT ...................................................................................................................... 8"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 25,
+                "to": 27
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "11. ARTICLE 11 – PROPOSER PRODUCT LINE REQUIREMENTS ......................................................................... 8\n12. ARTICLE 12 – SITE REQUIREMENTS ............................................................................................................. 9\n13. ARTICLE 13 – MISCELLANEOUS.................................................................................................................. 10"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 28,
+                "to": 30
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "14. CONTRACT SIGNATURE FORM ................................................................................................................... 12\nATTACHMENT A – EQUALIS GROUP ADMINISTRATIVE AGREEMENT ................................................................. 13\nSECTION 1. RECITALS ........................................................................................................................................ 13"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 31,
+                "to": 33
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "SECTION 2. BUSINESS TERMS ........................................................................................................................... 14\nSECTION 3. TERMS & CONDITIONS .................................................................................................................. 14\nAPPENDIX A: WINNING SUPPLIER REPORTING REQUIREMENTS .................................................................... 19"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 34,
+                "to": 34
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "APPENDIX C: FINANCIAL TERMS ........................................................................................................................ 5"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 36,
+                "to": 43
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 3 of 32\nSECTION THREE: PART A – VENDOR CONTRACT AND GENERAL TERMS AND\nCONDITIONS\nVENDOR CONTRACT AND SIGNATURE FORM\nThis Vendor Contract and Signature Form (“Contract”) is made as of July 1, 2025, by and between\n(“Vendor”) and Region 10 Education Service Center (“Region\n10 ESC”) for the purchase of Furniture and Storage Related Products and Services (“the products and services”).\nRECITALS"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 43,
+                "to": 48
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "RECITALS\nWHEREAS, both parties agree and understand that the following pages will constitute the contract between\nthe successful vendor(s) and Region 10 ESC, having its principal place of business at Education Service Center,\nRegion 10, 400 E Spring Valley Rd, Richardson, TX 75081\nWHEREAS, Vendor agrees to include, in writing, any required exceptions or deviations from these terms,\nconditions, and specifications; and it is further understood that if agreed to by Region 10 ESC, said exceptions"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 49,
+                "to": 53
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "or deviations will be incorporated into the final contract “Vendor Contract.”\nWHEREAS, this contract consists of the provisions set forth below, including provisions of all attachments\nreferenced herein. In the event of a conflict between the provisions set forth below and those contained in any\nattachment, the provisions set forth below shall control.\nWHEREAS, the Vendor Contract will provide that any state, county, special district, local government, school"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 54,
+                "to": 57
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "district, private K-12 school, technical or vocational school, higher education institution (including community\ncolleges, colleges and universities, both public and private), other government agencies or non-profit\norganization may purchase products and services at prices indicated in the Vendor Contract upon registering\nand becoming a Member with Region 10 ESC; and it being further understood that Region 10 ESC shall act as"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 58,
+                "to": 63
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "the Lead Public Agency with respect to all such purchase agreements. This process may be referred to as\n“piggybacking”, “cooperative purchasing”, “joint powers”, or other terminology depending on the specific\nstate or agency location.\nWHEREAS, Equalis Group has the administrative and legal capacity to administer purchases on behalf of Region\n10 ESC under the Vendor Contract with participating public agencies and entities, as permitted by applicable\nlaw."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 63,
+                "to": 68
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "law.\n1. ARTICLE 1 – GENERAL TERMS AND CONDITIONS\n1.1 Equalis Group shall be afforded all of the rights, privileges and indemnifications afforded to Region\n10 ESC under the Vendor Contract, and such rights, privileges and indemnifications shall accrue and\napply with equal effect to Equalis Group, including, without limitation, Vendor’s obligation to\nprovide insurance and other indemnifications to Lead Public Agency."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 69,
+                "to": 72
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "1.2 Awarded vendor shall perform all duties, responsibilities and obligations, set forth in this agreement,\nand required under the Vendor Contract.\n1.3 Equalis Group shall perform its duties, responsibilities and obligations as administrator of purchases,\nset forth in this agreement, and required under the Vendor Contract."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 74,
+                "to": 79
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 4 of 32\n1.4 Customer Support: The vendor shall provide timely and accurate technical advice and sales support\nto Region 10 ESC staff, Equalis Group staff and participating agencies. The vendor shall respond to\nsuch requests within one (1) working day after receipt of the request.\n2. ARTICLE 2 – ANTICIPATED TERM OF AGREEMENT\n2.1 Term: The term of the Contract shall commence upon award and shall remain in effect for a period"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 80,
+                "to": 84
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "of three (3) years, unless terminated, canceled or extended as otherwise provided herein. The\nContractor agrees that Region 10 ESC shall have the right, at its sole option, to renew the Contract\nfor two (2) additional one-year periods or portions thereof. In the event that Region 10 ESC\nexercises such rights, all terms, conditions and provisions of the original Contract shall remain the\nsame and apply during the renewal period with the possible exception of price and minor scope"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 85,
+                "to": 91
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "additions and/or deletions.\n2.2 Automatic Renewal: Renewal will take place automatically for one (1) year unless Region 10 ESC\ngives written notice to the awarded supplier at least ninety (90) days prior to the expiration.\n3. ARTICLE 3 – REPRESENTATIONS AND COVENANTS\n3.1 Scope: This contract is based on the need to provide the economic benefits of volume purchasing\nand reduction in administrative costs through cooperative purchasing to schools and other\nMembers."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 91,
+                "to": 97
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Members.\n3.2 Compliance: Cooperative Purchasing Agreements between Equalis Group and its Members have\nbeen established under state procurement law.\n3.3 Vendor’s promise: Vendor agrees all prices, terms, warranties, and benefits granted by Vendor to\nMembers through this contract are comparable to or better than the equivalent terms offered by\nVendor to any present customer meeting the same qualifications or requirements.\n4. ARTICLE 4 – FORMATION OF CONTRACT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 97,
+                "to": 101
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "4. ARTICLE 4 – FORMATION OF CONTRACT\n4.1 Vendor contract documents: Region 10 ESC will review proposed Vendor contract documents.\nVendor’s contract document shall not become part of Region 10 ESC’s contract with vendor unless\nand until an authorized representative of Region 10 ESC reviews and approves it.\n4.2 Form of contract: The form of contract for this solicitation shall be the Request for Proposal, the"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 102,
+                "to": 106
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "awarded proposal(s) to the lowest responsible respondent(s), and properly issued and reviewed\npurchase orders referencing the requirements of the Request for Proposal. If a vendor submitting a\nproposal requires Region 10 ESC and/or Member to sign an additional agreement, a copy of the\nproposed agreement must be included with the proposal.\n4.3 Entire Agreement (Parol evidence): The contract, as specified above, represents the final written"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 107,
+                "to": 111
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "expression of agreement. All agreements are contained herein and no other agreements or\nrepresentations that materially alter it are acceptable.\n4.4 Assignment of Contract: No assignment of contract may be made without the prior written\napproval of Region 10 ESC. Purchase orders and payment can only be made to awarded vendor\nunless otherwise approved by Region 10 ESC. Awarded vendor is required to notify Region 10 ESC"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 112,
+                "to": 117
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "when any material change in operations is made that may adversely affect Members (i.e. awarded\nvendor bankruptcy, change of ownership, merger, etc.).\n4.5 Contract Alterations: No alterations to the terms of this contract shall be valid or binding unless\nauthorized and signed with a “wet signature” by a Region 10 ESC staff member.\n4.6 Order of precedence: In the event of a conflict in the provisions of the contract as accepted by\nRegion 10 ESC, the following order of precedence shall prevail:"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 119,
+                "to": 126
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 5 of 32\n• General terms and conditions\n• Specifications and scope of work\n• Attachments and exhibits\n• Documents referenced or included in the solicitation\n4.7 Supplemental Agreements: The entity participating in the Region 10 ESC contract and awarded\nvendor may enter into a separate supplemental agreement to further define the level of service\nrequirements over and above the minimum defined in this contract i.e. invoice requirements,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 127,
+                "to": 132
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "ordering requirements, specialized delivery, etc. Any supplemental agreement developed as a result\nof this contract is exclusively between the participating entity and awarded vendor. Neither Region\n10 ESC, Equalis Group, its agents, Members and employees shall be made party to any claim for\nbreach of such agreement.\n5. ARTICLE 5 – TERMINATION OF CONTRACT\n5.1 Cancellation for cause: If, for any reason, the Vendor fails to fulfill its obligation in a timely manner,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 133,
+                "to": 137
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "or if the vendor violates any of the covenants, agreements, or stipulations of this contract, Region 10\nESC reserves the right to terminate the contract immediately and pursue all other applicable\nremedies afforded by law. Such termination shall be effective by delivery of notice, to the vendor,\nspecifying the effective date of termination. In such event, participating Member shall retain sole\nownership of all data or intellectual property provided to vendor for the performance of services, as"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 138,
+                "to": 142
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "well as any material, reports, or data which the participating Member has already paid the vendor\nfor. Vendor shall retain sole ownership of its own intellectual property and may reclaim or otherwise\nremove access to any material the participating Member has not paid for. If such event does occur,\nthen vendor will be entitled to receive just and equitable compensation for the satisfactory work\ncompleted."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 142,
+                "to": 147
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "completed.\n5.2 Delivery/Service failures: Region 10 ESC may issue a written deficiency notice to contractor for\nacting or failing to act in any of the following:\ni. Providing material that does not meet the specifications of the contract;\nii. Providing work and/or material that was not awarded under the contract;\niii. Failing to adequately perform the services set forth in the scope of work and specifications;"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 148,
+                "to": 154
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "iv. Failing to complete required work or furnish required materials within a reasonable amount of\ntime;\nv. Failing to make progress in performance of the contract and/or giving Region 10 ESC reason to\nbelieve that contractor will not or cannot perform the requirements of the contract; and/or\nvi. Performing work or providing services under the contract prior to receiving a purchase order\nfor such work.\nUpon receipt of a written deficiency notice, contractor shall have ten (10) days to provide a"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 155,
+                "to": 159
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "satisfactory response to Region 10 ESC. Failure to adequately address all issues of concern may\nresult in contract cancellation. Failure to deliver goods or services within the time specified or within\na reasonable time period as interpreted by the purchasing agent, or failure to make replacements or\ncorrections of rejected articles/services when so requested shall constitute grounds for the contract\nto be terminated."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 159,
+                "to": 162
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "to be terminated.\n5.3 Force Majeure: If by reason of Force Majeure, either party hereto shall be rendered unable wholly\nor in part to carry out its obligations under this Agreement then such party shall give notice and full\nparticulars of Force Majeure in writing to the other party within a reasonable time after occurrence"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 164,
+                "to": 169
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 6 of 32\nof the event or cause relied upon, and the obligation of the party giving such notice, so far as it is\naffected by such Force Majeure, shall be suspended during the continuance of the inability then\nclaimed, except as hereinafter provided, but for no longer period, and such party shall endeavor to\nremove or overcome such inability with all reasonable dispatch.\nThe term Force Majeure as employed herein, shall mean acts of God, strikes, lockouts, or other"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 170,
+                "to": 174
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "industrial disturbances, act of public enemy, orders of any kind of government of the United States\nor the State of Texas or any civil or military authority; insurrections; riots; epidemics; landslides;\nlighting; earthquake; fires; hurricanes; storms; floods; washouts; droughts; arrests; restraint of\ngovernment and people; civil disturbances; explosions, breakage or accidents to machinery,\npipelines or canals, or other causes not reasonably within the control of the party claiming such"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 175,
+                "to": 179
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "inability. It is understood and agreed that the settlement of strikes and lockouts shall be entirely\nwithin the discretion of the party having the difficulty, and that the above requirement that any\nForce Majeure shall be remedied with all reasonable dispatch shall not require the settlement of\nstrikes and lockouts by acceding to the demands of the opposing party or parties when such\nsettlement is unfavorable in the judgment of the party having the difficulty"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 180,
+                "to": 185
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "5.4 Cancellation for convenience: Either party may cancel this contract in whole or in part by providing\nwritten notice. The cancellation will take effect 90 business days after the other party receives the\nnotice of cancellation. After the 90th business day all work will cease following completion of final\npurchase order. Region 10 ESC reserves the right to request additional items not already on contract\nat any time.\n6. ARTICLE 6 – LICENSES"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 184,
+                "to": 189
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "at any time.\n6. ARTICLE 6 – LICENSES\n6.1 Duty to keep current license: Vendor shall maintain in current status all federal, state and local\nlicenses, bonds and permits required for the operation of the business conducted by vendor.\nVendor shall remain fully informed of and in compliance with all ordinances and regulations\npertaining to the lawful provision of services under the contract. Region 10 ESC reserves the right to"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 190,
+                "to": 194
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "stop work and/or cancel the contract of any vendor whose license(s) expire, lapse, are suspended or\nterminated.\n6.2 Suspension or Debarment: Vendor shall provide a letter in the proposal notifying Region 10 ESC of\nany debarment, suspension or other lawful action taken against them by any federal, state, or local\ngovernment within the last five (5) years that precludes Vendor or its employees from participating"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 195,
+                "to": 199
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "in any public procurement activity. The letter shall state the duration of the suspension or action\ntaken, the relevant circumstances and the name of the agency imposing the suspension. Failure to\nsupply or disclose this information may be grounds for cancellation of contract.\n6.3 Survival Clause: All applicable software license agreements, warranties or service agreements that\nwere entered into between Vendor and Customer/participating Member under the terms and"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 200,
+                "to": 204
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "conditions of the Contract shall survive the expiration or termination of the Contract. All Purchase\nOrders issued and accepted by Order Fulfiller shall survive expiration or termination of the Contract.\n7. ARTICLE 7 – DELIVERY PROVISIONS\n7.1 Delivery: Vendor shall deliver physical materials purchased on this contract to the participating\nMember issuing a Purchase Order. Conforming product shall be shipped within the timeframe"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 205,
+                "to": 208
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "agreed upon by the participating Member. If delivery is not or cannot be made within the time\nspecified by the Purchase Order the vendor must receive authorization from the participating\nMember for the delayed delivery, at which time the participating Member may cancel the order if\nestimated shipping time is not acceptable."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 210,
+                "to": 215
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 7 of 32\n7.2 Inspection & Acceptance: If defective or incorrect material is delivered, participating Member may\nmake the determination to return the material to the vendor at no cost to the participating Member.\nThe vendor agrees to pay all shipping costs for the return shipment. Vendor shall be responsible for\narranging the return of the defective or incorrect material.\n7.3 Responsibility for supplies tendered: Vendor shall be responsible for the materials or supplies"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 216,
+                "to": 220
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "covered by this contract until they are delivered to the designated delivery point.\n7.4 Shipping Instructions: Each case, crate, barrel, package, etc, delivered under this contract must be\nplainly labeled, securely tagged, and delivered in the place and time designated by the participating\nMember in their Purchase Order or by other mutual agreement.\n7.5 Additional charges: Unless bought on F.O.B. “shipping point” and Vendor prepays transportation,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 221,
+                "to": 225
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "no delivery charges shall be added to invoices except when express delivery is authorized and\nsubstituted on orders for the method specified in the contract. In such cases, the difference\nbetween freight or mail and express charges may be added to the invoice.\n7.6 Buyer’s delays: Region 10 ESC will not be responsible for any late fees due the prime contractor by\nthe participating Member. The prime contractor will negotiate with the participating Member for"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 226,
+                "to": 231
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "the recovery of damages related to expenses incurred by the vendor for a delay for which the\nMember is responsible, which is unreasonable, and which was not within the contemplation of the\nparties to the contract between the two parties.\n8. ARTICLE 8 – BILLING AND REPORTING\n8.1 Payments: The participating entity using the contract will make payments directly to the awarded\nvendor. Payment shall be made after satisfactory performance, in accordance with all provisions"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 232,
+                "to": 238
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "thereof, and upon receipt of a properly completed invoice.\n8.2 Tax Exempt Status: Since this is a national contract, knowing the tax laws in each state is the sole\nresponsibility of the Vendor.\n9. ARTICLE 9 – PRICING\n9.1 Market competitive guarantee: Vendor agrees to provide market competitive pricing, based on the\nvalue offered upon award, to Region 10 ESC and its participating public agencies throughout the\nduration of the contract."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 238,
+                "to": 242
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "duration of the contract.\n9.2 Price increase: Should it become necessary or proper during the term of this contract to make any\nchange in design or any alterations that will increase expense, Region 10 ESC must be notified\nimmediately. Price increases must be approved by Region 10 ESC and no payment for additional\nmaterials or services, beyond the amount stipulated in the contract, shall be paid without prior"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 243,
+                "to": 249
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "approval. All price increases must be supported by manufacture documentation, or a formal cost\njustification letter.\nVendor must honor previous prices for thirty (30) days after approval and written notification from\nRegion 10 ESC if requested.\nIt is Vendor’s responsibility to keep all pricing up to date and on file with Region 10 ESC. All price\nchanges must be provided to Region 10 ESC, using the same format as was accepted in the original\ncontract."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 249,
+                "to": 254
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "contract.\n9.3 Additional Charges: All deliveries shall be freight prepaid, F.O.B. destination and shall be included\nin all pricing offered unless otherwise clearly stated in writing.\n9.4 Price reduction and adjustment: Price reduction may be offered at any time during contract.\nSpecial, time-limited reductions are permissible under the following conditions: 1) reduction is\navailable to all Members equally; 2) reduction is for a specific time period, normally not less than"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 256,
+                "to": 261
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 8 of 32\nthirty (30) days; and 3) original price is not exceeded after the time-limit. Vendor shall offer Region\n10 ESC any published price reduction during the contract period.\n9.5 Prevailing Wage: It shall be the responsibility of the Vendor to comply, when applicable, with the\nprevailing wage legislation in effect in the jurisdiction of the purchaser (Region 10 ESC or its\nParticipating Members). It shall further be the responsibility of the Vendor to monitor the prevailing"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 262,
+                "to": 266
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "wage rates as established by the appropriate Department of Labor for any increase in rates during\nthe term of this contract and adjust wage rates accordingly.\n9.6 Administrative Fees: The Vendor agrees to pay administrative fees to Equalis Group based on the\nterms set in the Equalis Group Administration Agreement. All pricing submitted to Region 10 shall\ninclude the administrative fee to be remitted to Equalis Group by the awarded vendor."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 267,
+                "to": 272
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "9.7 Price Calculation: Cost plus a percentage as a primary mechanism to calculate pricing is not allowed.\nPricing may either be in the form of line item pricing, defined as a specific individual price on a\nproduct or service, or a percentage discount from a verifiable catalog or price list. Other discounts\nor incentives may be offered.\n10. ARTICLE 10 – PRICING AUDIT\n10.1 Audit rights: Vendor shall, at Vendor’s sole expense, maintain appropriate due diligence of all"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 273,
+                "to": 277
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "purchases made by Region 10 ESC and any participating entity that accesses this Agreement. Equalis\nGroup and Region 10 ESC each reserve the right to audit the accounting for a period of three (3)\nyears from the time such purchases are made. This audit right shall survive termination of this\nAgreement for a period of one (1) year from the effective date of termination. In the State of New\nJersey, this audit right shall survive termination of this Agreement for a period of five (5) years from"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 278,
+                "to": 282
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "the date of final payment. Such records shall be made available to the New Jersey Office of the State\nComptroller upon request. Region 10 ESC shall have the authority to conduct random audits of\nVendor’s pricing that is offered to eligible entities at Region 10 ESC's sole cost and expense.\nNotwithstanding the foregoing, in the event that Region 10 ESC is made aware of any pricing being\noffered to eligible agencies that is materially inconsistent with the pricing under this agreement,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 283,
+                "to": 287
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Region 10 ESC shall have the ability to conduct an extensive audit of Vendor’s pricing at Vendor’s\nsole cost and expense. Region 10 ESC may conduct the audit internally or may engage a third-party\nauditing firm. In the event of an audit, the requested materials shall be provided in the format and\nat the location designated by Region 10 ESC or Equalis Group.\n11. ARTICLE 11 – PROPOSER PRODUCT LINE REQUIREMENTS"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 288,
+                "to": 292
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "11.1 Current products: Proposals shall be for products and services in current production and marketed\nto the general public and education/government agencies at the time the proposal is submitted.\n11.2 Discontinued products: If a product or model is discontinued, Vendor may substitute a new product\nor model if the replacement product meets or exceeds the specifications and performance of the\ndiscontinued model and if the discount is the same or greater than the discontinued model."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 293,
+                "to": 297
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "11.3 New products/Services: New products and/or services that meet the scope of work may be added\nto the contract. Pricing shall be equivalent to the percentage discount for other products. Vendor\nmay replace or add product lines to an existing contract if the line is replacing or supplementing\nproducts on contract, is equal or superior to the original products offered, is discounted in a similar\nor to a greater degree, and if the products meet the requirements of the solicitation. No products"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 298,
+                "to": 299
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "and/or services may be added to avoid competitive procurement requirements. Region 10 ESC may\nrequire additions to be submitted with documentation from Participating Members demonstrating"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 301,
+                "to": 306
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 9 of 32\nan interest in, or a potential requirement for, the new product or service. Region 10 ESC may reject\nany additions without cause.\n11.4 Options: Optional equipment for products under contract may be added to the contract at the time\nthey become available under the following conditions: 1) the option is priced at a discount similar to\nother options; 2) the option is an enhancement to the unit that improves performance or reliability."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 307,
+                "to": 311
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "11.5 Product line: Vendors with a published catalog may submit the entire catalog. Region 10 ESC\nreserves the right to select products within the catalog for award without having to award all\ncontents. Region 10 ESC may reject any addition of equipment options without cause.\n11.6 Warranty conditions: All supplies, equipment and services shall include manufacturer's minimum\nstandard warranty and one (1) year labor warranty unless otherwise agreed to in writing."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 312,
+                "to": 316
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "11.7 Buy American requirement: Vendors may only use unmanufactured construction material mined or\nproduced in the United States, as required by the Buy American Act. Where trade agreements apply,\nto the extent permitted by applicable law, then unmanufactured construction material mined or\nproduced in a designated country may also be used. Vendors are required to check state specific\nrequirements to ensure compliance with this requirement."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 317,
+                "to": 323
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "11.8 Domestic preference: Region 10 ESC prefers the purchase, acquisition, or use of goods, products, or\nmaterials produced in the United States.\n12. ARTICLE 12 – SITE REQUIREMENTS\n12.1 Cleanup: Vendor shall clean up and remove all debris and rubbish resulting from their work as\nrequired or directed by Member. Upon completion of the work, the premises shall be left in good\nrepair and an orderly, neat, clean and unobstructed condition conducive to the Member’s business\npurpose."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 323,
+                "to": 328
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "purpose.\n12.2 Site Preparation: Vendor shall not begin a project for which Participating Member has not prepared\nthe site, unless Vendor does the preparation work at no cost, or until Participating Member includes\nthe cost of site preparation in a purchase order to the contractor. Site preparation includes, but is\nnot limited to moving furniture, moving equipment or obstructions to the work area, installation of\nwiring for networks or any other necessary pre-installation requirements."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 329,
+                "to": 333
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "12.3 Registered sex offender restrictions: For work to be performed at schools, Vendor agrees that no\nemployee or employee of a subcontractor who has been adjudicated to be a registered sex offender\nwill perform work at any time when students are or are reasonably expected to be present. Vendor\nagrees that a violation of this condition shall be considered a material breach and may result in the\ncancellation of the purchase order at the Participating Member’s discretion. Vendor must identify"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 334,
+                "to": 338
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "any additional costs associated with compliance of this term. If no costs are specified, compliance\nwith this term will be provided at no additional charge. Vendor is also responsible for ensuring that\ntheir employees or contractors who have direct contact with students are properly fingerprinted and\nbackground checked in accordance with local state law, if applicable.\n12.4 Safety measures: Vendor shall take all reasonable precautions for the safety of employees on the"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 339,
+                "to": 343
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "worksite and shall erect and properly maintain all necessary safeguards for protection of workers\nand the public. Vendor shall post warning signs against all hazards created by its operation and work\nin progress. Proper precautions shall be taken pursuant to state law and standard practices to\nprotect workers, general public and existing structures from injury or damage.\n12.5 Smoking/Tobacco: Persons working under the contract shall adhere to local tobacco and smoking"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 344,
+                "to": 347
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "(including e-cigarettes/vaping) policies. Smoking will only be permitted in posted areas or off\npremises.\n12.6 Stored materials: Upon prior written agreement between the vendor and Member, payment may\nbe made for materials not incorporated in the work but delivered and suitably stored at the site or"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 349,
+                "to": 354
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 10 of 32\nsome other location, for installation at a later date. An inventory of the stored materials must be\nprovided to Participating Member with the application for payment seeking compensation for stored\nmaterials. Such materials must be stored and protected in a secure location and be insured for their\nfull value by the vendor against loss and damage. Vendor agrees to provide proof of coverage\nand/or addition of Participating Member as an additional insured upon Participating Member’s"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 355,
+                "to": 359
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "request. Additionally, if stored offsite, the materials must also be clearly identified as property of\nbuying Participating Member and be separated from other materials. Participating Member must be\nallowed reasonable opportunity to inspect and take inventory of stored materials, on or offsite, as\nnecessary.\nUntil final acceptance by the Participating Member, it shall be the Vendor's responsibility to protect"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 360,
+                "to": 364
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "all materials and equipment. Vendor warrants and guarantees that title for all work, materials and\nequipment shall pass to the Member upon final acceptance.\n12.7 Maintenance Facilities and Support: It is preferred that each contractor should have maintenance\nfacilities and a support system available for servicing and repair of product and/or equipment. If a\nthird party is to be used to provide maintenance and support to the participating Member, Vendor"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 365,
+                "to": 369
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "must notify Region 10 ESC of that third party information. All technicians, applicators, installers\nshall be fully certified, trained and licensed to perform said duties.\n13. ARTICLE 13 – MISCELLANEOUS\n13.1 Funding Out Clause: Any/all contracts exceeding one (1) year shall include a standard “funding out”\nclause. A contract for the acquisition, including lease, of real or personal property is a commitment"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 370,
+                "to": 374
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "of the entity’s current revenue only, provided the contract contains either or both of the following\nprovisions:\n“Retains to the entity the continuing right to terminate the contract at the expiration of each budget\nperiod during the term of the contract and is conditioned on a best efforts attempt by the entity to\nobtain appropriate funds for payment of the contract in the subsequent fiscal year.”"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 375,
+                "to": 380
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "13.2 Disclosures: Vendor affirms that he/she has not given, offered to give, nor intends to give at any\ntime hereafter any economic opportunity, future employment, gift, loan, gratuity, special discount,\ntrip, favor or service to a public servant in connection with this contract.\n13.2.1 Vendor has a continuing duty to disclose a complete description of any and all relationships\nthat might be considered a conflict of interest in doing business with Members in Equalis\nGroup."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 380,
+                "to": 385
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Group.\n13.2.2 Vendor affirms that, to the best of his/her knowledge, the offer was arrived at\nindependently, and was submitted without collusion with anyone to obtain information or\ngain any favoritism that would in any way limit competition or give an unfair advantage over\nother vendors in the award of this contract.\n13.3 Indemnity: Vendor shall protect, indemnify, and hold harmless both Region 10 ESC and Equalis"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 386,
+                "to": 390
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Group and its Members, administrators, employees and agents against all claims, damages, losses\nand expenses arising out of or resulting from the actions of Vendor, Vendor employees or Vendor\nsubcontractors in the preparation of the solicitation and the later execution of the contract,\nincluding any supplemental agreements with Members. Any litigation involving either Region 10 ESC\nor Equalis Group, its administrators and employees and agents shall be in a court of competent"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 391,
+                "to": 393
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "jurisdiction in Dallas County, Texas. Texas law shall apply to any such suit, without giving effect to its\nchoice of laws provisions. Any litigation involving Equalis Group participating Members shall be in\nthe jurisdiction of the participating Member."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 395,
+                "to": 400
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 11 of 32\n13.4 Franchise Tax: Vendor hereby certifies that he/she is not currently delinquent in the payment of any\nrequired franchise taxes, and shall remain current on any such franchise taxes throughout the term\nof this contract.\n13.5 Marketing: Vendor agrees to allow Region 10 ESC and Equalis Group to use their name and logo\nwithin website, marketing materials and advertisement. Any use of the Region 10 ESC or Equalis"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 401,
+                "to": 405
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Group name and logo or any form of publicity, inclusive of press releases, regarding this contract by\nVendor must have prior approval from Region 10 ESC.\n13.6 Insurance: Unless otherwise modified elsewhere in this document, prior to commencing services\nunder this contract for a participating Member, contractor shall procure, provide and maintain\nduring the life of this agreement comprehensive public liability insurance to include course of"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 406,
+                "to": 411
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "construction insurance and automobile liability, providing limits of not less than $1,000,000.00 per\noccurrence. The insurance form will be an “all risk” type of policy with standard exclusions.\nCoverage will include temporary structures, scaffolding, temporary office trailers, materials, and\nequipment. Contractor shall pay for the deductibles required by the insurance provided under this\nagreement.\n13.6.1 Certificates of insurance shall be delivered to the Member prior to commencement of work."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 412,
+                "to": 417
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "The insurance company shall be licensed to do business and write the appropriate lines of\ninsurance in the applicable state in which work is being conducted. Vendor shall give the\nparticipating entity a minimum of ten (10) days’ notice prior to any modifications or\ncancellation of policies. Vendor shall require all subcontractors performing any work to\nmaintain coverage as specified.\n13.6.2 Prior to commencing any work under this contract, any subcontractor shall also procure,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 418,
+                "to": 423
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "provide, and maintain, at its own expense until final acceptance of the work performed,\ninsurance coverage in a form acceptable to the prime contractor. All subcontractors shall\nprovide worker’s compensation insurance which waives all subrogation rights against the\nprime contractor and Member.\n13.7 Subcontracts/Sub Contractors: If Vendor serves as prime contractor, it shall not enter into any\nsubcontract subject to this solicitation without prior approval from participating Member. Any/all"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 424,
+                "to": 428
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "subcontractors shall abide by the terms and conditions of this contract and the solicitation.\n13.7.1 No subcontract relationships shall be entered into with a party not licensed to do business in\nthe jurisdiction in which the work will be performed. Contractor must use subcontractors\nopenly, include such arrangements in the proposal, and certify upon request that such use\ncomplies with the rules associated with the procurement codes and statutes in the state in"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 429,
+                "to": 434
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "which the contractor is conducting business.\n13.7.2 Contractor agrees to pay subcontractors in a timely manner. Failure to pay subcontractors\nfor work faithfully performed and properly invoiced may result in suspension or termination\nof this contract. Prior to participating Member’s release of final retained amounts,\nContractor shall produce verified statements from all subcontractors and material suppliers\nthat those entities have been paid in full amounts due and owing to them."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 435,
+                "to": 439
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "13.8 Legal Obligations: It is the Vendor’s responsibility to be aware of and comply with all local, state,\nand federal laws governing the sale of products/services identified in this RFP and any awarded\ncontract and shall comply with all while fulfilling the RFP. Applicable laws and regulations must be\nfollowed even if not specifically identified herein.\n[Signatures follow on Signature Form]"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 441,
+                "to": 447
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 12 of 32\n14. CONTRACT SIGNATURE FORM\nPlease note: A copy of the Contract Signature Form has been provided in Section 2; Proposal Submission and\nRequired Forms\nThe undersigned hereby proposes and agrees to furnish goods and/or services in strict compliance with the\nterms, specifications and conditions at the prices proposed within response unless noted in writing. The\nundersigned further certifies that he/she is an officer of the company and has authority to negotiate and bind"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 448,
+                "to": 456
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "the company named below and has not prepared this proposal in collusion with any other Respondent and\nthat the contents of this proposal as to prices, terms or conditions of said proposal have not been\ncommunicated by the undersigned nor by any employee or agent to any person engaged in this type of\nbusiness prior to the official opening of this proposal.\nVENDORS MUST SUBMIT THIS FORM COMPLETED AND SIGNED TO BE CONSIDERED\nPrices are guaranteed: 120 days\nCompany name\nAddress\nCity/State/Zip"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 454,
+                "to": 467
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Company name\nAddress\nCity/State/Zip\nTelephone No.\nEmail address\nPrinted name\nPosition with company\nAuthorized signature\nTerm of contract July 1, 2025 to June 30, 2028\nUnless otherwise stated, all contracts are for a period of three (3) years with an option to renew annually for\nan additional two (2) years if agreed to by Region 10 ESC. Vendor shall honor all administrative fees for any\nsales made based on the contract whether renewed or not.\nRegion 10 ESC Authorized Agent Date\nPrint Name"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 466,
+                "to": 468
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Region 10 ESC Authorized Agent Date\nPrint Name\nEqualis Group Contract Number __________"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 470,
+                "to": 475
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 13 of 32\nATTACHMENT A – EQUALIS GROUP ADMINISTRATIVE AGREEMENT\nNOTE: This agreement is provided as a model agreement which winning supplier will enter into upon award\nwith Equalis Group. Respondents are asked not to respond with redlines for this model contract. Respondent\nshould complete the Equalis Group Administration Agreement Declaration form found in section two of the\nProposal Submission and Required Forms document. In this form, the respondent will need to indicate"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 476,
+                "to": 480
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "acceptance of these terms, or if they wish to negotiate.\nTHIS ADMINISTRATION AGREEMENT (this \"Agreement\"), effective as of July 1, 2025 (the “Effective\nDate”), is entered into by and between Winning Supplier, (“Winning Supplier”) and Equalis Group LLC, a\nDelaware limited liability company with its principal place of business at 5540 Granite Parkway, Suite 200, Plano,\nTexas 75024 (“Equalis”). Throughout this Agreement, Winning Supplier and Equalis are referred to"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 481,
+                "to": 486
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "interchangeably as in the singular “Party” or in the plural “Parties.”\nSECTION 1. RECITALS\nA. Education Service Center, Region 10 (“Region 10”) serves as a lead public agency (a “Lead Public\nAgency”) for Equalis Group (“Equalis Group”), a national cooperative purchasing organization, by publicly\nprocuring master group purchasing agreements for products and services to be made available to Equalis Group\nmembers (“Equalis Group Member” or “Member”)."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 486,
+                "to": 492
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "members (“Equalis Group Member” or “Member”).\nB. Region 10 issued request for proposal (“RFP”) #R10-1176 on behalf of Region 10 and Equalis Group\nMembers for Furniture and Storage Related Products and Services (“Products & Services”) and awarded a\ncontract to Winning Supplier.\nC. Region 10 and Winning Supplier entered into that certain master group purchasing agreement (the\n“Master Agreement”) #contract number effective as of July 1, 2025 to provide Products & Services to Equalis\nGroup Members."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 492,
+                "to": 497
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Group Members.\nD. The Master Agreement and this Agreement, together with all attachments, appendices, and exhibits\nhereto, constitutes the entire agreement between the Parties.\nE. Equalis Group serves as the contract administrator of the Master Agreement on behalf of Region 10.\nF. Equalis actively promotes Master Agreements to current and prospective Equalis Group Members\n(collectively “Prospective Participants”) through a range of marketing, prospecting, and sales strategies,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 498,
+                "to": 502
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "including, but not limited to, marketing and sales collateral development, direct mail, web marketing, electronic\ncommunications, attendance at events, Winning Supplier sales representative training, and Winning Supplier\nfield sales support (collectively, “Equalis Services”) as more fully defined in Appendix B.\nG. Any Prospective Participant who purchases Products & Services from Winning Supplier subject to the\nMaster Agreement shall be considered a “Program Participant”."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 503,
+                "to": 504
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "H. Winning Supplier desires to promote and expand its operations and increase the sales of its Products &\nServices to public sector, private sector, and non-profit organizations through Equalis Group."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 506,
+                "to": 513
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 14 of 32\nNOW, THEREFORE, in consideration of the mutual promises contained herein, the Parties agree to the following\nterms and conditions:\nSECTION 2. BUSINESS TERMS\nDefined Terms. Any capitalized terms contained herein not defined in this Agreement shall have the same\nmeaning as defined in the Master Agreement.\nAppendices. The appendices attached hereto are made a part of this Agreement (if one, an “Appendix” or\nmore, “Appendices”)."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 513,
+                "to": 520
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "more, “Appendices”).\nAppendix A defines Winning Supplier’s reporting requirements.\nAppendix B sets forth the roles and responsibilities of the Parties.\nAppendix C defines the financial terms between the Parties.\nTerms in Appendices. In all cases where the terms of this Agreement and any Appendices disagree, the terms\nin the Appendix shall control.\nPublicity & Joint Marketing.\nPublicity. A Party may only issue press releases or other public announcements with respect to this Agreement"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 521,
+                "to": 525
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "with the prior, written consent of the other Party.\nJoint Marketing / Logo & Name Use. Winning Supplier authorizes Equalis to use Winning Supplier’s\ntrademarks, names, and logos as provided by Winning Supplier to Equalis. Equalis authorizes Winning Supplier\nto use Equalis’ trademarks, names, and logos as provided by Equalis to Winning Supplier. Each Party’s use of\nthe other Party’s trademarks, names, and logos will be limited to standard communication, including"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 526,
+                "to": 529
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "correspondence, newsletters, and website material, and joint marketing efforts, including, but not limited to,\nutilizing the same on correspondence, collateral, agreements, websites, newsletters, or other marketing\nmaterials promoting the Products & Services pursuant to the Master Agreement and this Agreement.\nNotwithstanding the foregoing, the Parties understand and agree that except as provided herein, neither Party"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 530,
+                "to": 532
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "shall have any right, title, or interest in the other Party’s trademarks, names, and logos. Upon termination of\nthis Agreement, each Party shall immediately cease use of the other Party’s trademarks, names, and logos.\nSECTION 3. TERMS & CONDITIONS"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 534,
+                "to": 538
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 15 of 32\nContract Administration. Equalis Group shall perform all of its duties, responsibilities and obligations as\ncontract administrator of the Master Agreement on behalf of Region 10, and Supplier hereby acknowledges\nand agrees that all duties, responsibilities and obligations will be undertaken by Equalis Group solely in its\ncapacity as the contract administrator under the Master Agreement."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 539,
+                "to": 542
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Express Limitation of Equalis Liability. With respect to any purchases of Products & Services by Region 10 or\nany Program Participant pursuant to the Master Agreement, Equalis shall not be: (i) construed as a, re-\nmarketer, representative, partner, or agent of any type of the Winning Supplier, Region 10, or any Program\nParticipant; (ii) obligated by, liable for, or in any way responsible for any order of Products & Services made by"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 543,
+                "to": 546
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Region 10 or any Program Participant or any employee thereof under the Master Agreement or for any\npayment required to be made with respect to such order for Products & Services; and (iii) obligated by, liable\nfor, or in any way responsible for any failure by Region 10 or any Program Participant to comply with\nprocedures or requirements of applicable law or the Master Agreement or to obtain the due authorization and"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 547,
+                "to": 551
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "approval necessary to purchase Products & Services under the Master Agreement. Equalis makes no\nrepresentation or guaranty with respect to any minimum purchases by Region 10 or any Program Participant,\nwhether individually or collectively, or any employee thereof under this Agreement or the Master Agreement.\nThe terms of this section shall survive the termination of this Agreement.\nIndemnification. Equalis Group shall be afforded all of the rights, privileges and indemnifications afforded to"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 552,
+                "to": 556
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Lead Agency by or from Supplier under the Lead Agency Agreement, and such rights, privileges and\nindemnifications shall accrue and apply with equal effect to Equalis Group, its agents, employees, directors,\nand representatives under this Agreement including, but not limited to, the Supplier’s obligation to provide\nappropriate insurance.\nTerm & Termination. The Term of this Agreement is the same as the Term of the Region 10 Master"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 557,
+                "to": 560
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Agreement. This Agreement shall be terminated, if and when the Master Agreement is terminated. Upon\ntermination of the Master Agreement for any reason, Winning Supplier shall continue making Administrative\nFee and other payments, as set forth in Appendix C, to Equalis that are generated by individual Program\nParticipant’s purchase of Products & Services for a period of either i) one (1) year from the date of termination,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 561,
+                "to": 565
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "or ii) through the then current expiration date of the Master Agreement, whichever is shorter, to the extent\nthat Winning Supplier continues to generate revenue from each Program Participant’s purchase of Products &\nServices following the termination of the Master Agreement.\nAudit of Winning Supplier. Equalis, whether directly or through an independent auditor or accounting firm,\nshall have the right to perform audits, including inspection of books, records, and computer data relevant to"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 566,
+                "to": 570
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Winning Supplier’s provision of Products & Services to Program Participants and payment of Administrative\nFees to Equalis, pursuant to the Master Agreement and this Administration Agreement, to ensure that pricing,\ninventory, quality, process, and business controls are maintained; provided, however, that such inspections\nand audits will be conducted upon reasonable notice to Winning Supplier and so as not to unreasonably\ninterfere with Winning Supplier’s business or operations."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 572,
+                "to": 576
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 16 of 32\nNotices. All notices, claims, certificates, requests, demands, and other communications required or permitted\nhereunder (“Notice”) must be in writing and will be deemed given to the addresses set forth herein (a) when\ndelivered personally to the recipient, (b) upon delivery by reputable overnight courier service (charges\nprepaid), or (c) upon delivery or refusal of delivery by certified or registered mail, return receipt requested,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 577,
+                "to": 582
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "and addressed to the intended recipient. The Parties agree that day-to-day business communications,\nincluding notification of a change of address or revisions to any Appendix, may be made via electronic\ncommunication, including email.\nAddresses for Notices. This section may be modified at any time by either Party providing the other Party with\nwritten Notice, including via email, of a change of address or addition or deletion to the individuals who will be\ncopied on all Notices."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 582,
+                "to": 592
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "copied on all Notices.\nIf to Winning Supplier:\nName / Title: ____________________________________________________\nStreet Address: ____________________________________________________\nCity/St/Zip: ____________________________________________________\nIf to Equalis:\nEqualis Group LLC\nAttn: Eric Merkle, SVP\n5540 Granite Parkway, Suite 200\nPlano, Texas 75024\nWaiver and Modification. This Agreement may not be amended, changed, modified, or altered without the"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 593,
+                "to": 593
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "prior written consent of the parties hereto, and no provision of this Agreement may be discharged or waived,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 595,
+                "to": 599
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 17 of 32\nexcept by a writing signed by the parties. A waiver of any particular provision will not be deemed a waiver of\nany other provision, nor will a waiver given on one occasion be deemed to apply to any other occasion.\nGoverning Law; Invalidity. This Agreement shall be construed and enforced in accordance with, and governed\nby, the laws of the State of Texas without regard to rules of conflict of laws. If any provision of this Agreement"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 600,
+                "to": 603
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "is declared unlawful or unenforceable by judicial determination or performance, then the remainder of this\nAgreement shall continue in force as if the invalidated provision did not exist. Any suits filed by either Party\npursuant to this Agreement shall be brought in a court of competent jurisdiction located in Richardson, Dallas\nCounty, Texas. In the event either Party initiates a suit and that suit is adjudicated by a court of competent"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 604,
+                "to": 608
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "jurisdiction, the prevailing Party shall be entitled to reasonable attorney’s fees and costs from the non-\nprevailing Party in addition to any other relief to which the court determines the prevailing Party is entitled or\nawarded.\nAssignment. This Agreement and the rights and obligations hereunder may not be assignable by either Party\nhereto without the prior written consent of the other Party, which consent shall not be unreasonably withheld,"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 609,
+                "to": 612
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "conditioned, or delayed, provided, however, that either Party may assign its respective rights and obligations\nunder this Agreement without the consent of the other Party in the event either Party shall hereafter effect a\ncorporate reorganization, consolidation, merger, merge into, sale to, or a transfer of all or substantially all of\nits properties or assets to another entity. Subject to the preceding sentence, this Agreement will be binding"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 613,
+                "to": 616
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "upon, inure to the benefit of, and be enforceable by the Parties and their respective successors and assigns.\nAny instrument purporting to make an assignment in violation of this section shall be null and void. This\nAgreement may be extended to additional entities affiliated with either Party upon the agreement of the other\nParty. No such extension will relieve the extending Party of its rights and obligations under this Agreement."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 617,
+                "to": 620
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "No Third-Party Beneficiaries; Survival of Representations. This Agreement is made solely for the benefit of the\nParties to it, and no other persons will acquire or have any right under or by virtue of this Agreement. Except\nas otherwise provided herein, all representations, warranties, covenants, and agreements of the Parties shall\nremain in full force and effect regardless of any termination of this Agreement, in whole or in part."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 621,
+                "to": 624
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Entire Agreement. The Region 10 Master Agreement and this Agreement, together with all attachments,\nappendices, and exhibits hereto, constitutes the entire agreement between the Parties with respect to the\nsubject matter hereof and supersedes all prior oral or written representations and agreements with regard to\nthe same subject matter. The Parties acknowledge that this Agreement has been negotiated and incorporates"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 625,
+                "to": 629
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "their collective agreement as to the provisions to be contained herein. Therefore, no presumption will arise\ngiving benefit of interpretation by virtue of authorship of any provision of this Agreement, and any ambiguity\nmay not be construed for or against any Party.\nExecution in Counterparts. This Agreement may be executed in one or more counterparts, each of which will\nbe deemed an original. For purposes of this Agreement, a facsimile, scanned, or electronic signature will be"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 630,
+                "to": 630
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "deemed an original signature."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 632,
+                "to": 637
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 18 of 32\nTitles, Headings & Recitals. The Preamble to this Agreement is hereby incorporated herein and made part of\nthis Agreement. The Recitals stated within this Agreement are deemed to be a part of this Agreement. The\ntitles and headings of the sections and paragraphs of this Agreement are inserted for convenience only and\nshall not constitute a part hereof or affect in any way the meaning or interpretation of this Agreement.\n(Signature page to follow)"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 639,
+                "to": 651
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page 19 of 32\nIN WITNESS WHEREOF, the Parties hereto have caused this Agreement to be executed by their duly authorized\nrepresentatives as of the Effective Date.\nWINNING SUPPLIER\nBy: ______________________________\nName: ______________________________\nTitle: ______________________________\nDate: ______________________________\nEQUALIS GROUP, LLC\nBy: ______________________________\nName: ______________________________\nTitle: ______________________________\nDate: ______________________________"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 653,
+                "to": 660
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 2\nAPPENDIX A: WINNING SUPPLIER REPORTING REQUIREMENTS\nThis Appendix may be modified at any time with the mutual written consent of the Parties, including via email.\nWinning Supplier shall electronically provide Equalis with a detailed line-item monthly report showing the\ndollar volume of all member Products & Services sales under the contract for the previous month. Reports\nshall be sent via e-mail to Equalis offices at Reporting@EqualisGroup.org. Reports are due on the fifteenth\n(15\nth"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 659,
+                "to": 670
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "(15\nth\n) day after the end of the previous month. It is the responsibility of Winning Supplier to collect and\ncompile all sales under the Master Agreement from Program Participants and submit one (1) monthly report.\nFields below marked as *required indicate a required field. All other fields are preferred, but not required:\nMember Data\n \nEqualis Member ID\nVendor Customer Number *required (or Equalis Member ID)\nCustomer Name *required\nCustomer Street Address *required\nCustomer City *required"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 670,
+                "to": 688
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Customer City *required\nCustomer Zip Code *required\nCustomer State *required\nDistributor Data\n \nDistributor Name\nDistributor ID\nDistributor Street Address\nDistributor City\nDistributor Zip Code\nDistributor State\nProduct Data\nProduct Category level 1\nProduct Category level 2 (Where available or applicable)\nProduct Category level 3 (Where available or applicable)\nDistributor Product Number\nManufacturer Product Number\nProduct Description\nProduct Brand Name"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 687,
+                "to": 697
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Product Description\nProduct Brand Name\nProduct packaging Unit of Measure, multiple levels if necessary\nSpend Data\nPurchase Unit of Measure\nPurchase Quantity\nDistributor Landed Cost Total $ (without deviations)\nDistributor Landed Cost Total $ (with mfr deviations)\nCustomer Purchase Total $ *required\nAdmin Fee % *required\nAdmin Fee $ *required"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 699,
+                "to": 705
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 3\nAPPENDIX B: ROLES & RESPONSIBILITIES\nThis Appendix defines the roles and responsibilities of Equalis and Winning Supplier under this Agreement.\nThis Appendix may be modified at any time with the mutual written consent of the Parties, including via email.\n1. Equalis Services.\n1.1. Winning Supplier Sales Representative Training. Equalis will develop, as appropriate and subject to\nWinning Supplier approval, various sales training materials, sales tools, and marketing collateral to"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 706,
+                "to": 710
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "promote the Master Agreement and Winning Supplier’s Products & Services. Equalis, as appropriate,\nwill i) conduct periodic sales trainings with Winning Supplier sales representatives assigned to sell\nProducts & Services, ii) provide sales representatives with marketing collateral and sales tools to\nutilize with sales prospects, with particular focus on the procurement process that led to the\nestablishment of the Master Agreement, the legal ability for sales prospects in any state to purchase"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 711,
+                "to": 714
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Products & Services through the Master Agreement without having to conduct their own bid or RFP\nprocess, and the key differentiators in the design of this program with Winning Supplier, and iii) attend\nat least one Winning Supplier company-wide sales and/or leadership meeting per year.\n1.2. Sales Support. Equalis will engage in Winning Supplier sales efforts as agreed by the Parties through"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 715,
+                "to": 719
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "participating in i) individual sales calls, ii) joint sales calls, iii) communications and customer service,\niv) discussions and communication with sales prospects during the sales process to address questions\nrelating to the procurement process, legal authority to purchase through the Master Agreement, and\nprogram design, v) trainings for Equalis Members’ teams, vi) regular business reviews to monitor\nProgram success, and vii) general contract administration."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 720,
+                "to": 724
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "1.3. Marketing. Equalis will incorporate information about the Products & Services into Equalis Group’s\nwebsite and general collateral materials. Equalis and Winning Supplier will jointly develop and\napprove marketing materials to promote Products & Services, such as website content, brochures and\ncollateral, talking points, press releases, and correspondence. Equalis will market the Products &\nServices to Prospective Participants as part of Equalis’ ongoing marketing activities through Equalis"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 725,
+                "to": 729
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Group; these marketing efforts may consist of a combination of i) general marketing of all of Equalis\nGroup’s master group purchasing agreements, including the Master Agreement and Winning\nSupplier’s Products & Services, ii) marketing of Winning Supplier’s Products & Services specifically\nand/or as part of a package of selected master group purchasing agreements to targeted Prospective\nParticipants, and iii) attending trade shows, conferences, and meetings."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 730,
+                "to": 735
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "2. Winning Supplier Roles & Responsibilities.\nAs a condition to Winning Supplier entering into the Master Agreement, which is available to all Public Sector\nEntities, Winning Supplier must make certain representations, warranties, and covenants to Equalis designed\nto ensure the success of the Master Agreement for all Prospective Participants, sales prospects, and Winning\nSupplier.\n2.1. Equalis Group Membership Agreement. Winning Supplier will make available the Equalis Group"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 736,
+                "to": 740
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Master Intergovernmental Cooperative Purchasing Agreement (whether in hard copy, electronically,\nor via www.EqualisGroup.org) and request any Prospective Participants subject to the Master\nAgreement who have not already joined Equalis Group to join Equalis Group in conjunction with\nexecuting Winning Supplier’s Customer Agreements and/or beginning to purchase Products &\nServices from Winning Supplier to ensure that Winning Supplier and each Program Participant are in"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 741,
+                "to": 741
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "full compliance with applicable state procurement statutes."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 743,
+                "to": 748
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 4\n2.2. Corporate Commitment. Winning Supplier commits that i) the Master Agreement has received all\nnecessary corporate authorizations and support of Winning Supplier’s executive management, ii) the\nMaster Agreement will be promoted to Public Sector Entities, and iii) Winning Supplier will identify an\nexecutive corporate sponsor and a separate national account manager that will be responsible for the\noverall management of the Master Agreement and this Agreement."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 749,
+                "to": 753
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "2.3. Sales Commitment. Winning Supplier commits to market the Master Agreement as a market strategy\nin the public sector and that its sales force will be trained, engaged, and committed to offering the\nMaster Agreement to Public Sector Entities through Equalis Group in the geographies defined in the\nMaster Agreement. Winning Supplier commits that all sales under the Master Agreement will be\naccurately and timely reported to Equalis. Winning Supplier also commits that its sales force will be"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 754,
+                "to": 758
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "compensated, including sales incentives, for sales to Program Participants under the Master\nAgreement in a consistent or better manner compared to sales to Public Sector Entities if Winning\nSupplier were not awarded the Master Agreement. Supplier will make available to interested\nProspective Participants such price lists or quotes as may be necessary for such Prospective\nParticipants to evaluate potential purchases of Products & Services under the Master Agreement."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 759,
+                "to": 764
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "2.4. Marketing Commitment. Winning Supplier commits to work with Equalis to develop a sales and\nmarketing plan (“Plan”) within the first ninety (90) days of the Master Agreement Effective Date. The\nPlan may include, but is not limited to, the following:\n2.4.1. Issuing co-branded press release\n2.4.2. Publishing Master Agreement details and contact information on both Equalis Group and\nWinning Supplier’s websites"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 764,
+                "to": 770
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Winning Supplier’s websites\n2.4.3. Scheduling and holding training on the Master Agreement for the sales teams of both Equalis\nGroup and Winning Supplier\n2.4.4. Jointly participating in national and regional conferences\n2.4.5. Jointly attending national and regional Equalis Group Member networking events\n2.4.6. Designing, publishing, and distributing co-branded marketing materials\n2.4.7. Engaging in ongoing marketing and promotion of the Master Agreement for the entire Term"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 771,
+                "to": 772
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "of the Master Agreement (e.g., developing and presenting case studies, collateral pieces, and\npresentations)"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 774,
+                "to": 782
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 5\nAPPENDIX C: FINANCIAL TERMS\nThis Appendix may be modified at any time with the mutual written consent of the Parties.\n1. Administrative Fee.\nOn or before the fifteenth (15\nth\n) of each month, Winning Supplier shall remit to Equalis an administrative fee\npayment (the “Administrative Fee”) (percentage to be agreed upon) of the total Winning Supplier revenue\n(the “Equalis Group Spend” or “Spend”) invoiced to Program Participants during the prior calendar month."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 783,
+                "to": 787
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "“Spend” shall mean the cumulative purchases of Products & Services by Program Participants under the\nMaster Agreement net of taxes, shipping costs, returns, and credits. All Administrative Fees not paid when\ndue shall bear interest at a rate equal to the lesser of one- and one-half percent (1.5%) per month or the\nmaximum rate permitted by law until paid in full.\n2. Case-by-Case Administrative Fee Adjustments."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 787,
+                "to": 791
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "2. Case-by-Case Administrative Fee Adjustments.\nThe Parties understand and acknowledge that Wining Supplier may have to provide aggressive deviated\npricing on a case-by-case basis to win certain opportunities with Prospective Participants when those\nopportunities represent a sufficiently large Spend and/or are highly competitive. In such situations, Winning\nSupplier may request Equalis accept a reduced Administrative Fee. The Parties agree to evaluate each such"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 792,
+                "to": 795
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "situation as it arises and utilize best efforts to establish an adjusted Administrative Fee rate upon mutual\nwritten agreement (including via email) of the Parties.\n3. Rebates or Other Payments.\nInsert rebate or other payment language as agreed."
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 797,
+                "to": 803
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 6\nATTACHMENT C: STATE NOTICE\nPursuant to certain state notice provisions, including but not limited to Oregon Revised Statutes Chapter\n279A.220, the following public agencies and political subdivisions of the referenced public agencies are\neligible to register with Equalis Group and access the Vendor Contract award made pursuant to this\nsolicitation, and hereby given notice of the foregoing Request for Proposal for purposes of complying with\nthe procedural requirements of said statutes:"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 803,
+                "to": 818
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "the procedural requirements of said statutes:\nNationwide:\nState of Alabama State of Hawaii State of Massachusetts State of New\nMexico\nState of South\nDakota\nState of Alaska State of Idaho State of Michigan State of New\nYork\nState of\nTennessee\nState of Arizona State of Illinois State of Minnesota State of North\nCarolina\nState of Texas\nState of Arkansas State of Indiana State of Mississippi State of North\nDakota\nState of Utah"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 817,
+                "to": 839
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Dakota\nState of Utah\nState of California State of Iowa State of Missouri State of Ohio State of Vermont\nState of Colorado State of Kansas State of Montana State of\nOklahoma\nState of Virginia\nState of\nConnecticut\nState of\nKentucky\nState of Nebraska State of Oregon State of\nWashington\nState of Delaware State of\nLouisiana\nState of Nevada State of\nPennsylvania\nState of West\nVirginia\nState of Florida State of Maine State of New\nHampshire\nState of Rhode\nIsland\nState of Wisconsin"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 836,
+                "to": 850
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Hampshire\nState of Rhode\nIsland\nState of Wisconsin\nState of Georgia State of\nMaryland\nState of New Jersey State of South\nCarolina\nState of Wyoming\nDistrict of\nColumbia\nLists of political subdivisions and local governments in the above referenced states/districts may be found at\nhttp://www.usa.gov/Agencies/State_and_Territories.shtml and https://www.usa.gov/local-governments.\nCertain Public Agencies and Political Subdivisions:\nCITIES, TOWNS, VILLAGES AND BOROUGHS INCLUDING BUT NOT LIMITED TO:"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 851,
+                "to": 873
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "BAKER CITY GOLF COURSE, OR\nCITY OF ADAIR VILLAGE, OR\nCITY OF ASHLAND, OR\nCITY OF AUMSVILLE, OR\nCITY OF AURORA, OR\nCITY OF BAKER, OR\nCITY OF BATON ROUGE, LA\nCITY OF BEAVERTON, OR\nCITY OF BEND, OR\nCITY OF BOARDMAN, OR\nCITY OF BONANAZA, OR\nCITY OF BOSSIER CITY, LA\nCITY OF BROOKINGS, OR\nCITY OF BURNS, OR\nCITY OF CANBY, OR\nCITY OF CANYONVILLE, OR\nCITY OF CLATSKANIE, OR\nCITY OF COBURG, OR\nCITY OF CONDON, OR\nCITY OF COQUILLE, OR\nCITY OF CORVALLI, OR\nCITY OF CORVALLIS PARKS AND RECREATION\nDEPARTMENT, OR"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 873,
+                "to": 876
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "DEPARTMENT, OR\nCITY OF COTTAGE GROVE, OR\nCITY OF DONALD, OR\nCITY OF EUGENE, OR"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 878,
+                "to": 899
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 7\nCITY OF FOREST GROVE, OR\nCITY OF GOLD HILL, OR\nCITY OF GRANTS PASS, OR\nCITY OF GRESHAM, OR\nCITY OF HILLSBORO, OR\nCITY OF INDEPENDENCE, OR\nCITY AND COUNTY OF HONOLULU, HI\nCITY OF KENNER, LA\nCITY OF LA GRANDE, OR\nCITY OF LAFAYETTE, LA\nCITY OF LAKE CHARLES, OR\nCITY OF LEBANON, OR\nCITY OF MCMINNVILLE, OR\nCITY OF MEDFORD, OR\nCITY OF METAIRIE, LA\nCITY OF MILL CITY, OR\nCITY OF MILWAUKIE, OR\nCITY OF MONROE, LA\nCITY OF MOSIER, OR\nCITY OF NEW ORLEANS, LA\nCITY OF NORTH PLAINS, OR"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 898,
+                "to": 920
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "CITY OF NEW ORLEANS, LA\nCITY OF NORTH PLAINS, OR\nCITY OF OREGON CITY, OR\nCITY OF PILOT ROCK, OR\nCITY OF PORTLAND, OR\nCITY OF POWERS, OR\nCITY OF PRINEVILLE, OR\nCITY OF REDMOND, OR\nCITY OF REEDSPORT, OR\nCITY OF RIDDLE, OR\nCITY OF ROGUE RIVER, OR\nCITY OF ROSEBURG, OR\nCITY OF SALEM, OR\nCITY OF SANDY, OR\nCITY OF SCAPPOOSE, OR\nCITY OF SHADY COVE, OR\nCITY OF SHERWOOD, OR\nCITY OF SHREVEPORT, LA\nCITY OF SILVERTON, OR\nCITY OF SPRINGFIELD, OR\nCITY OF ST. HELENS, OR\nCITY OF ST. PAUL, OR\nCITY OF SULPHUR, LA"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 919,
+                "to": 947
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "CITY OF ST. PAUL, OR\nCITY OF SULPHUR, LA\nCITY OF TIGARD, OR\nCITY OF TROUTDALE, OR\nCITY OF TUALATIN, OR\nCITY OF WALKER, LA\nCITY OF WARRENTON, OR\nCITY OF WEST LINN, OR\nCITY OF WILSONVILLE, OR\nCITY OF WINSTON, OR\nCITY OF WOODBURN, OR\nLEAGUE OF OREGON CITES\nTHE CITY OF HAPPY VALLEY OREGON\nALPINE, UT\nALTA, UT\nALTAMONT, UT\nALTON, UT\nAMALGA, UT\nAMERICAN FORK CITY, UT\nANNABELLA, UT\nANTIMONY, UT\nAPPLE VALLEY, UT\nAURORA, UT\nBALLARD, UT\nBEAR RIVER CITY, UT\nBEAVER, UT\nBICKNELL, UT\nBIG WATER, UT\nBLANDING, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 944,
+                "to": 972
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "BEAVER, UT\nBICKNELL, UT\nBIG WATER, UT\nBLANDING, UT\nBLUFFDALE, UT\nBOULDER, UT\nCITY OF BOUNTIFUL, UT\nBRIAN HEAD, UT\nBRIGHAM CITY CORPORATION, UT\nBRYCE CANYON CITY, UT\nCANNONVILLE, UT\nCASTLE DALE, UT\nCASTLE VALLEY, UT\nCITY OF CEDAR CITY, UT\nCEDAR FORT, UT\nCITY OF CEDAR HILLS, UT\nCENTERFIELD, UT\nCENTERVILLE CITY CORPORATION, UT\nCENTRAL VALLEY, UT\nCHARLESTON, UT\nCIRCLEVILLE, UT\nCLARKSTON, UT\nCLAWSON, UT\nCLEARFIELD, UT\nCLEVELAND, UT\nCLINTON CITY CORPORATION, UT\nCOALVILLE, UT\nCORINNE, UT\nCORNISH, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 970,
+                "to": 986
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "COALVILLE, UT\nCORINNE, UT\nCORNISH, UT\nCOTTONWOOD HEIGHTS, UT\nDANIEL, UT\nDELTA, UT\nDEWEYVILLE, UT\nDRAPER CITY, UT\nDUCHESNE, UT\nEAGLE MOUNTAIN, UT\nEAST CARBON, UT\nELK RIDGE, UT\nELMO, UT\nELSINORE, UT\nELWOOD, UT\nEMERY, UT\nENOCH, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 988,
+                "to": 1023
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 8\nENTERPRISE, UT\nEPHRAIM, UT\nESCALANTE, UT\nEUREKA, UT\nFAIRFIELD, UT\nFAIRVIEW, UT\nFARMINGTON, UT\nFARR WEST, UT\nFAYETTE, UT\nFERRON, UT\nFIELDING, UT\nFILLMORE, UT\nFOUNTAIN GREEN, UT\nFRANCIS, UT\nFRUIT HEIGHTS, UT\nGARDEN CITY, UT\nGARLAND, UT\nGENOLA, UT\nGLENDALE, UT\nGLENWOOD, UT\nGOSHEN, UT\nGRANTSVILLE, UT\nGREEN RIVER, UT\nGUNNISON, UT\nHANKSVILLE, UT\nHARRISVILLE, UT\nHATCH, UT\nHEBER CITY CORPORATION, UT\nHELPER, UT\nHENEFER, UT\nHENRIEVILLE, UT\nHERRIMAN, UT\nHIDEOUT, UT\nHIGHLAND, UT\nHILDALE, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1020,
+                "to": 1057
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "HERRIMAN, UT\nHIDEOUT, UT\nHIGHLAND, UT\nHILDALE, UT\nHINCKLEY, UT\nHOLDEN, UT\nHOLLADAY, UT\nHONEYVILLE, UT\nHOOPER, UT\nHOWELL, UT\nHUNTINGTON, UT\nHUNTSVILLE, UT\nCITY OF HURRICANE, UT\nHYDE PARK, UT\nHYRUM, UT\nINDEPENDENCE, UT\nIVINS, UT\nJOSEPH, UT\nJUNCTION, UT\nKAMAS, UT\nKANAB, UT\nKANARRAVILLE, UT\nKANOSH, UT\nKAYSVILLE, UT\nKINGSTON, UT\nKOOSHAREM, UT\nLAKETOWN, UT\nLA VERKIN, UT\nLAYTON, UT\nLEAMINGTON, UT\nLEEDS, UT\nLEHI CITY CORPORATION, UT\nLEVAN, UT\nLEWISTON, UT\nLINDON, UT\nLOA, UT\nLOGAN CITY, UT\nLYMAN, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1054,
+                "to": 1089
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "LINDON, UT\nLOA, UT\nLOGAN CITY, UT\nLYMAN, UT\nLYNNDYL, UT\nMANILA, UT\nMANTI, UT\nMANTUA, UT\nMAPLETON, UT\nMARRIOTT-SLATERVILLE, UT\nMARYSVALE, UT\nMAYFIELD, UT\nMEADOW, UT\nMENDON, UT\nMIDVALE CITY INC., UT\nMIDWAY, UT\nMILFORD, UT\nMILLVILLE, UT\nMINERSVILLE, UT\nMOAB, UT\nMONA, UT\nMONROE, UT\nCITY OF MONTICELLO, UT\nMORGAN, UT\nMORONI, UT\nMOUNT PLEASANT, UT\nMURRAY CITY CORPORATION, UT\nMYTON, UT\nNAPLES, UT\nNEPHI, UT\nNEW HARMONY, UT\nNEWTON, UT\nNIBLEY, UT\nNORTH LOGAN, UT\nNORTH OGDEN, UT\nNORTH SALT LAKE CITY, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1088,
+                "to": 1096
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "NORTH OGDEN, UT\nNORTH SALT LAKE CITY, UT\nOAK CITY, UT\nOAKLEY, UT\nOGDEN CITY CORPORATION, UT\nOPHIR, UT\nORANGEVILLE, UT\nORDERVILLE, UT\nOREM, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1098,
+                "to": 1130
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 9\nPANGUITCH, UT\nPARADISE, UT\nPARAGONAH, UT\nPARK CITY, UT\nPAROWAN, UT\nPAYSON, UT\nPERRY, UT\nPLAIN CITY, UT\nPLEASANT GROVE CITY, UT\nPLEASANT VIEW, UT\nPLYMOUTH, UT\nPORTAGE, UT\nPRICE, UT\nPROVIDENCE, UT\nPROVO, UT\nRANDOLPH, UT\nREDMOND, UT\nRICHFIELD, UT\nRICHMOND, UT\nRIVERDALE, UT\nRIVER HEIGHTS, UT\nRIVERTON CITY, UT\nROCKVILLE, UT\nROCKY RIDGE, UT\nROOSEVELT CITY CORPORATION, UT\nROY, UT\nRUSH VALLEY, UT\nCITY OF ST. GEORGE, UT\nSALEM, UT\nSALINA, UT\nSALT LAKE CITY CORPORATION, UT\nSANDY, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1128,
+                "to": 1157
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "SALINA, UT\nSALT LAKE CITY CORPORATION, UT\nSANDY, UT\nSANTA CLARA, UT\nSANTAQUIN, UT\nSARATOGA SPRINGS, UT\nSCIPIO, UT\nSCOFIELD, UT\nSIGURD, UT\nSMITHFIELD, UT\nSNOWVILLE, UT\nCITY OF SOUTH JORDAN, UT\nSOUTH OGDEN, UT\nCITY OF SOUTH SALT LAKE, UT\nSOUTH WEBER, UT\nSPANISH FORK, UT\nSPRING CITY, UT\nSPRINGDALE, UT\nSPRINGVILLE, UT\nSTERLING, UT\nSTOCKTON, UT\nSUNNYSIDE, UT\nSUNSET CITY CORP, UT\nSYRACUSE, UT\nTABIONA, UT\nCITY OF TAYLORSVILLE, UT\nTOOELE CITY CORPORATION, UT\nTOQUERVILLE, UT\nTORREY, UT\nTREMONTON CITY, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1155,
+                "to": 1183
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "TOQUERVILLE, UT\nTORREY, UT\nTREMONTON CITY, UT\nTRENTON, UT\nTROPIC, UT\nUINTAH, UT\nVERNAL CITY, UT\nVERNON, UT\nVINEYARD, UT\nVIRGIN, UT\nWALES, UT\nWALLSBURG, UT\nWASHINGTON CITY, UT\nWASHINGTON TERRACE, UT\nWELLINGTON, UT\nWELLSVILLE, UT\nWENDOVER, UT\nWEST BOUNTIFUL, UT\nWEST HAVEN, UT\nWEST JORDAN, UT\nWEST POINT, UT\nWEST VALLEY CITY, UT\nWILLARD, UT\nWOODLAND HILLS, UT\nWOODRUFF, UT\nWOODS CROSS, UT\nCOUNTIES AND PARISHES INCLUDING BUT NOT LIMITED TO:\nASCENSION PARISH, LA\nASCENSION PARISH, LA, CLEAR OF COURT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1183,
+                "to": 1202
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "ASCENSION PARISH, LA, CLEAR OF COURT\nCADDO PARISH, LA\nCALCASIEU PARISH, LA\nCALCASIEU PARISH SHERIFF’S OFFICE, LA\nCITY AND COUNTY OF HONOLULU, HI\nCLACKAMAS COUNTY, OR\nCLACKAMAS COUNTY DEPT OF TRANSPORTATION, OR\nCLATSOP COUNTY, OR\nCOLUMBIA COUNTY, OR\nCOOS COUNTY, OR\nCOOS COUNTY HIGHWAY DEPARTMENT, OR\nCOUNTY OF HAWAII, OR\nCROOK COUNTY, OR\nCROOK COUNTY ROAD DEPARTMENT, OR\nCURRY COUNTY, OR\nDESCHUTES COUNTY, OR\nDOUGLAS COUNTY, OR\nEAST BATON ROUGE PARISH, LA\nGILLIAM COUNTY, OR\nGRANT COUNTY, OR"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1201,
+                "to": 1203
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "GILLIAM COUNTY, OR\nGRANT COUNTY, OR\nHARNEY COUNTY, OR"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1205,
+                "to": 1227
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 10\nHARNEY COUNTY SHERIFFS OFFICE, OR\nHAWAII COUNTY, HI\nHOOD RIVER COUNTY, OR\nJACKSON COUNTY, OR\nJEFFERSON COUNTY, OR\nJEFFERSON PARISH, LA\nJOSEPHINE COUNTY GOVERNMENT, OR\nLAFAYETTE CONSOLIDATED GOVERNMENT, LA\nLAFAYETTE PARISH, LA\nLAFAYETTE PARISH CONVENTION & VISITORS\nCOMMISSION\nLAFOURCHE PARISH, LA\nKAUAI COUNTY, HI\nKLAMATH COUNTY, OR\nLAKE COUNTY, OR\nLANE COUNTY, OR\nLINCOLN COUNTY, OR\nLINN COUNTY, OR\nLIVINGSTON PARISH, LA\nMALHEUR COUNTY, OR\nMAUI COUNTY, HI\nMARION COUNTY, SALEM, OR"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1226,
+                "to": 1245
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "MAUI COUNTY, HI\nMARION COUNTY, SALEM, OR\nMORROW COUNTY, OR\nMULTNOMAH COUNTY, OR\nMULTNOMAH COUNTY BUSINESS AND COMMUNITY\nSERVICES, OR\nMULTNOMAH COUNTY SHERIFFS OFFICE, OR\nMULTNOMAH LAW LIBRARY, OR\nORLEANS PARISH, LA\nPLAQUEMINES PARISH, LA\nPOLK COUNTY, OR\nRAPIDES PARISH, LA\nSAINT CHARLES PARISH, LA\nSAINT CHARLES PARISH PUBLIC SCHOOLS, LA\nSAINT LANDRY PARISH, LA\nSAINT TAMMANY PARISH, LA\nSHERMAN COUNTY, OR\nTERREBONNE PARISH, LA\nTILLAMOOK COUNTY, OR\nTILLAMOOK COUNTY SHERIFF'S OFFICE, OR"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1245,
+                "to": 1266
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "TILLAMOOK COUNTY SHERIFF'S OFFICE, OR\nTILLAMOOK COUNTY GENERAL HOSPITAL, OR\nUMATILLA COUNTY, OR\nUNION COUNTY, OR\nWALLOWA COUNTY, OR\nWASCO COUNTY, OR\nWASHINGTON COUNTY, OR\nWEST BATON ROUGE PARISH, LA\nWHEELER COUNTY, OR\nYAMHILL COUNTY, OR\nCOUNTY OF BOX ELDER, UT\nCOUNTY OF CACHE, UT\nCOUNTY OF RICH, UT\nCOUNTY OF WEBER, UT\nCOUNTY OF MORGAN, UT\nCOUNTY OF DAVIS, UT\nCOUNTY OF SUMMIT, UT\nCOUNTY OF DAGGETT, UT\nCOUNTY OF SALT LAKE, UT\nCOUNTY OF TOOELE, UT\nCOUNTY OF UTAH, UT\nCOUNTY OF WASATCH, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1265,
+                "to": 1284
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "COUNTY OF UTAH, UT\nCOUNTY OF WASATCH, UT\nCOUNTY OF DUCHESNE, UT\nCOUNTY OF UINTAH, UT\nCOUNTY OF CARBON, UT\nCOUNTY OF SANPETE, UT\nCOUNTY OF JUAB, UT\nCOUNTY OF MILLARD, UT\nCOUNTY OF SEVIER, UT\nCOUNTY OF EMERY, UT\nCOUNTY OF GRAND, UT\nCOUNTY OF BEVER, UT\nCOUNTY OF PIUTE, UT\nCOUNTY OF WAYNE, UT\nCOUNTY OF SAN JUAN, UT\nCOUNTY OF GARFIELD, UT\nCOUNTY OF KANE, UT\nCOUNTY OF IRON, UT\nCOUNTY OF WASHINGTON, UT\nOTHER AGENCIES INCLUDING ASSOCIATIONS, BOARDS, DISTRICTS, COMMISSIONS, COUNCILS, PUBLIC"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1285,
+                "to": 1297
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "CORPORATIONS, PUBLIC DEVELOPMENT AUTHORITIES, RESERVATIONS AND UTILITIES INCLUDING BUT NOT LIMITED\nTO:\nBANKS FIRE DISTRICT, OR\nBATON ROUGE WATER COMPANY\nBEND METRO PARK AND RECREATION DISTRICT\nBIENVILLE PARISH FIRE PROTECTION DISTRICT 6, LA\nBOARDMAN PARK AND RECREATION DISTRICT\nCENTRAL CITY ECONOMIC OPPORTUNITY CORP, LA\nCENTRAL OREGON INTERGOVERNMENTAL COUNCIL\nCITY OF BOGALUSA SCHOOL BOARD, LA\nCLACKAMAS RIVER WATER\nCLATSKANIE PEOPLE'S UTILITY DISTRICT\nCLEAN WATER SERVICES"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1297,
+                "to": 1308
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "CLEAN WATER SERVICES\nCONFEDERATED TRIBES OF THE UMATILLA INDIAN\nRESERVATION\nCOOS FOREST PROTECTIVE ASSOCIATION\nCHEHALEM PARK AND RECREATION DISTRICT\nDAVID CROCKETT STEAM FIRE COMPANY #1, LA\nEUGENE WATER AND ELECTRIC BOARD\nHONOLULU INTERNATIONAL AIRPORT\nHOODLAND FIRE DISTRICT #74\nHOUSING AUTHORITY OF PORTLAND\nILLINOIS VALLEY FIRE DISTRICT\nLAFAYETTE AIRPORT COMMISSION, LA"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1310,
+                "to": 1327
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 11\nLAFOURCHE PARISH HEALTH UNIT – DHH-OPH REGION\n3\nLOUISIANA PUBLIC SERVICE COMMISSION, LA\nLOUISIANA WATER WORKS\nMEDFORD WATER COMMISSION\nMELHEUR COUNTY JAIL, OR\nMETRO REGIONAL GOVERNMENT\nMETRO REGIONAL PARKS\nMETROPOLITAN EXPOSITION RECREATION\nCOMMISSION\nMETROPOLITAN SERVICE DISTRICT (METRO)\nMULTNOMAH EDUCATION SERVICE DISTRICT\nNEW ORLEANS REDEVELOPMENT AUTHORITY, LA\nNORTHEAST OREGON HOUSING AUTHORITY, OR\nPORT OF BRANDON, OR\nPORT OF MORGAN CITY, LA\nPORTLAND DEVELOPMENT COMMISSION, OR"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1327,
+                "to": 1341
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "PORTLAND DEVELOPMENT COMMISSION, OR\nPORTLAND FIRE AND RESCUE\nPORTLAND HOUSING CENTER, OR\nOREGON COAST COMMUNITY ACTION\nOREGON HOUSING AND COMMUNITY SERVICES\nOREGON LEGISLATIVE ADMINISTRATION\nROGUE VALLEY SEWER, OR\nSAINT LANDRY PARISH TOURIST COMMISSION\nSAINT MARY PARISH REC DISTRICT 2\nSAINT MARY PARISH REC DISTRICT 3\nSAINT TAMMANY FIRE DISTRICT 4, LA\nSALEM MASS TRANSIT DISTRICT\nSEWERAGE AND WATER BOARD OF NEW ORLEANS, LA\nSOUTH LAFOURCHE LEVEE DISTRICT, LA\nTRI-COUNTY METROPOLITAN TRANSPORTATION"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1341,
+                "to": 1356
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "TRI-COUNTY METROPOLITAN TRANSPORTATION\nDISTRICT OF OREGON\nTUALATIN HILLS PARK & RECREATION DISTRICT\nTUALATIN VALLEY FIRE & RESCUE\nTUALATIN VALLEY WATER DISTRICT\nWILLAMALANE PARK AND RECREATION DISTRICT\nWILLAMETTE HUMANE SOCIETY\nK-12 INCLUDING BUT NOT LIMITED TO:\nACADIA PARISH SCHOOL BOARD\nBEAVERTON SCHOOL DISTRICT\nBEND-LA PINE SCHOOL DISTRICT\nBOGALUSA HIGH SCHOOL, LA\nBOSSIER PARISH SCHOOL BOARD\nBROOKING HARBOR SCHOOL DISTRICT\nCADDO PARISH SCHOOL DISTRICT\nCALCASIEU PARISH SCHOOL DISTRICT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1356,
+                "to": 1372
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "CALCASIEU PARISH SCHOOL DISTRICT\nCANBY SCHOOL DISTRICT\nCANYONVILLE CHRISTIAN ACADEMY\nCASCADE SCHOOL DISTRICT\nCASCADES ACADEMY OF CENTRAL OREGON\nCENTENNIAL SCHOOL DISTRICT\nCENTRAL CATHOLIC HIGH SCHOOL\nCENTRAL POINT SCHOOL DISTRICT NO.6\nCENTRAL SCHOOL DISTRICT 13J\nCOOS BAY SCHOOL DISTRICT NO.9\nCORVALLIS SCHOOL DISTRICT 509J\nCOUNTY OF YAMHILL SCHOOL DISTRICT 29\nCULVER SCHOOL DISTRICT\nDALLAS SCHOOL DISTRICT NO.2\nDAVID DOUGLAS SCHOOL DISTRICT\nDAYTON SCHOOL DISTRICT NO.8\nDE LA SALLE N CATHOLIC HS"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1372,
+                "to": 1386
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "DE LA SALLE N CATHOLIC HS\nDESCHUTES COUNTY SCHOOL DISTRICT NO.6\nDOUGLAS EDUCATIONAL DISTRICT SERVICE\nDUFUR SCHOOL DISTRICT NO.29\nEAST BATON ROUGE PARISH SCHOOL DISTRICT\nESTACADA SCHOOL DISTRICT NO.10B\nFOREST GROVE SCHOOL DISTRICT\nGEORGE MIDDLE SCHOOL\nGLADSTONE SCHOOL DISTRICT\nGRANTS PASS SCHOOL DISTRICT 7\nGREATER ALBANY PUBLIC SCHOOL DISTRICT\nGRESHAM BARLOW JOINT SCHOOL DISTRICT\nHEAD START OF LANE COUNTY\nHIGH DESERT EDUCATION SERVICE DISTRICT\nHILLSBORO SCHOOL DISTRICT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1386,
+                "to": 1401
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "HILLSBORO SCHOOL DISTRICT\nHOOD RIVER COUNTY SCHOOL DISTRICT\nJACKSON CO SCHOOL DIST NO.9\nJEFFERSON COUNTY SCHOOL DISTRICT 509-J\nJEFFERSON PARISH SCHOOL DISTRICT\nJEFFERSON SCHOOL DISTRICT\nJUNCTION CITY SCHOOLS, OR\nKLAMATH COUNTY SCHOOL DISTRICT\nKLAMATH FALLS CITY SCHOOLS\nLAFAYETTE PARISH SCHOOL DISTRICT\nLAKE OSWEGO SCHOOL DISTRICT 7J\nLANE COUNTY SCHOOL DISTRICT 4J\nLINCOLN COUNTY SCHOOL DISTRICT\nLINN CO. SCHOOL DIST. 95C\nLIVINGSTON PARISH SCHOOL DISTRICT\nLOST RIVER JR/SR HIGH SCHOOL"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1401,
+                "to": 1412
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "LOST RIVER JR/SR HIGH SCHOOL\nLOWELL SCHOOL DISTRICT NO.71\nMARION COUNTY SCHOOL DISTRICT\nMARION COUNTY SCHOOL DISTRICT 103\nMARIST HIGH SCHOOL, OR\nMCMINNVILLE SCHOOL DISTRICT NOAO\nMEDFORD SCHOOL DISTRICT 549C\nMITCH CHARTER SCHOOL\nMONROE SCHOOL DISTRICT NO.1J\nMORROW COUNTY SCHOOL DIST, OR\nMULTNOMAH EDUCATION SERVICE DISTRICT\nMULTISENSORY LEARNING ACADEMY"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1414,
+                "to": 1429
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 12\nMYRTLE PINT SCHOOL DISTRICT 41\nNEAH-KAH-NIE DISTRICT NO.56\nNEWBERG PUBLIC SCHOOLS\nNESTUCCA VALLEY SCHOOL DISTRICT NO.101\nNOBEL LEARNING COMMUNITIES\nNORTH BEND SCHOOL DISTRICT 13\nNORTH CLACKAMAS SCHOOL DISTRICT\nNORTH DOUGLAS SCHOOL DISTRICT\nNORTH WASCO CITY SCHOOL DISTRICT 21\nNORTHWEST REGIONAL EDUCATION SERVICE DISTRICT\nONTARIO MIDDLE SCHOOL\nOREGON TRAIL SCHOOL DISTRICT NOA6\nORLEANS PARISH SCHOOL DISTRICT\nPHOENIX-TALENT SCHOOL DISTRICT NOA\nPLEASANT HILL SCHOOL DISTRICT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1429,
+                "to": 1445
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "PLEASANT HILL SCHOOL DISTRICT\nPORTLAND JEWISH ACADEMY\nPORTLAND PUBLIC SCHOOLS\nRAPIDES PARISH SCHOOL DISTRICT\nREDMOND SCHOOL DISTRICT\nREYNOLDS SCHOOL DISTRICT\nROGUE RIVER SCHOOL DISTRICT\nROSEBURG PUBLIC SCHOOLS\nSCAPPOOSE SCHOOL DISTRICT 1J\nSAINT TAMMANY PARISH SCHOOL BOARD, LA\nSEASIDE SCHOOL DISTRICT 10\nSHERWOOD SCHOOL DISTRICT 88J\nSILVER FALLS SCHOOL DISTRICT 4J\nSOUTH LANE SCHOOL DISTRICT 45J3\nSOUTHERN OREGON EDUCATION SERVICE DISTRICT\nSPRINGFIELD PUBLIC SCHOOLS\nSUTHERLIN SCHOOL DISTRICT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1445,
+                "to": 1461
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "SUTHERLIN SCHOOL DISTRICT\nSWEET HOME SCHOOL DISTRICT NO.55\nTERREBONNE PARISH SCHOOL DISTRICT\nTHE CATLIN GABEL SCHOOL\nTIGARD-TUALATIN SCHOOL DISTRICT\nUMATILLA MORROW ESD\nWEST LINN WILSONVILLE SCHOOL DISTRICT\nWILLAMETTE EDUCATION SERVICE DISTRICT\nWOODBURN SCHOOL DISTRICT\nYONCALLA SCHOOL DISTRICT\nACADEMY FOR MATH ENGINEERING & SCIENCE\n(AMES), UT\nALIANZA ACADEMY, UT\nALPINE DISTRICT, UT\nAMERICAN LEADERSHIP ACADEMY, UT\nAMERICAN PREPARATORY ACADEMY, UT\nBAER CANYON HIGH SCHOOL FOR SPORTS & MEDICAL"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1461,
+                "to": 1480
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "BAER CANYON HIGH SCHOOL FOR SPORTS & MEDICAL\nSCIENCES, UT\nBEAR RIVER CHARTER SCHOOL, UT\nBEAVER SCHOOL DISTRICT, UT\nBEEHIVE SCIENCE & TECHNOLOGY ACADEMY (BSTA),\nUT\nBOX ELDER SCHOOL DISTRICT, UT\nCBA CENTER, UT\nCACHE SCHOOL DISTRICT, UT\nCANYON RIM ACADEMY, UT\nCANYONS DISTRICT, UT\nCARBON SCHOOL DISTRICT, UT\nCHANNING HALL, UT\nCHARTER SCHOOL LEWIS ACADEMY, UT\nCITY ACADEMY, UT\nDAGGETT SCHOOL DISTRICT, UT\nDAVINCI ACADEMY, UT\nDAVIS DISTRICT, UT\nDUAL IMMERSION ACADEMY, UT\nDUCHESNE SCHOOL DISTRICT, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1480,
+                "to": 1497
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "DUCHESNE SCHOOL DISTRICT, UT\nEARLY LIGHT ACADEMY AT DAYBREAK, UT\nEAST HOLLYWOOD HIGH, UT\nEDITH BOWEN LABORATORY SCHOOL, UT\nEMERSON ALCOTT ACADEMY, UT\nEMERY SCHOOL DISTRICT, UT\nENTHEOS ACADEMY, UT\nEXCELSIOR ACADEMY, UT\nFAST FORWARD HIGH, UT\nFREEDOM ACADEMY, UT\nGARFIELD SCHOOL DISTRICT, UT\nGATEWAY PREPARATORY ACADEMY, UT\nGEORGE WASHINGTON ACADEMY, UT\nGOOD FOUNDATION ACADEMY, UT\nGRAND SCHOOL DISTRICT, UT\nGRANITE DISTRICT, UT\nGUADALUPE SCHOOL, UT\nHAWTHORN ACADEMY, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1496,
+                "to": 1513
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "GUADALUPE SCHOOL, UT\nHAWTHORN ACADEMY, UT\nINTECH COLLEGIATE HIGH SCHOOL, UT\nIRON SCHOOL DISTRICT, UT\nITINERIS EARLY COLLEGE HIGH, UT\nJOHN HANCOCK CHARTER SCHOOL, UT\nJORDAN DISTRICT, UT\nJUAB SCHOOL DISTRICT, UT\nKANE SCHOOL DISTRICT, UT\nKARL G MAESER PREPARATORY ACADEMY, UT\nLAKEVIEW ACADEMY, UT\nLEGACY PREPARATORY ACADEMY, UT\nLIBERTY ACADEMY, UT\nLINCOLN ACADEMY, UT\nLOGAN SCHOOL DISTRICT, UT\nMARIA MONTESSORI ACADEMY, UT\nMERIT COLLEGE PREPARATORY ACADEMY, UT\nMILLARD SCHOOL DISTRICT, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1513,
+                "to": 1522
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "MILLARD SCHOOL DISTRICT, UT\nMOAB CHARTER SCHOOL, UT\nMONTICELLO ACADEMY, UT\nMORGAN SCHOOL DISTRICT, UT\nMOUNTAINVILLE ACADEMY, UT\nMURRAY SCHOOL DISTRICT, UT\nNAVIGATOR POINTE ACADEMY, UT\nNEBO SCHOOL DISTRICT, UT\nNO UT ACAD FOR MATH ENGINEERING & SCIENCE\n(NUAMES), UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1524,
+                "to": 1541
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 13\nNOAH WEBSTER ACADEMY, UT\nNORTH DAVIS PREPARATORY ACADEMY, UT\nNORTH SANPETE SCHOOL DISTRICT, UT\nNORTH STAR ACADEMY, UT\nNORTH SUMMIT SCHOOL DISTRICT, UT\nODYSSEY CHARTER SCHOOL, UT\nOGDEN PREPARATORY ACADEMY, UT\nOGDEN SCHOOL DISTRICT, UT\nOPEN CLASSROOM, UT\nOPEN HIGH SCHOOL OF UTAH, UT\nOQUIRRH MOUNTAIN CHARTER SCHOOL, UT\nPARADIGM HIGH SCHOOL, UT\nPARK CITY SCHOOL DISTRICT, UT\nPINNACLE CANYON ACADEMY, UT\nPIUTE SCHOOL DISTRICT, UT\nPROVIDENCE HALL, UT\nPROVO SCHOOL DISTRICT, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1540,
+                "to": 1556
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "PROVIDENCE HALL, UT\nPROVO SCHOOL DISTRICT, UT\nQUAIL RUN PRIMARY SCHOOL, UT\nQUEST ACADEMY, UT\nRANCHES ACADEMY, UT\nREAGAN ACADEMY, UT\nRENAISSANCE ACADEMY, UT\nRICH SCHOOL DISTRICT, UT\nROCKWELL CHARTER HIGH SCHOOL, UT\nSALT LAKE ARTS ACADEMY, UT\nSALT LAKE CENTER FOR SCIENCE EDUCATION, UT\nSALT LAKE SCHOOL DISTRICT, UT\nSALT LAKE SCHOOL FOR THE PERFORMING ARTS, UT\nSAN JUAN SCHOOL DISTRICT, UT\nSEVIER SCHOOL DISTRICT, UT\nSOLDIER HOLLOW CHARTER SCHOOL, UT\nSOUTH SANPETE SCHOOL DISTRICT, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1556,
+                "to": 1574
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "SOUTH SANPETE SCHOOL DISTRICT, UT\nSOUTH SUMMIT SCHOOL DISTRICT, UT\nSPECTRUM ACADEMY, UT\nSUCCESS ACADEMY, UT\nSUCCESS SCHOOL, UT\nSUMMIT ACADEMY, UT\nSUMMIT ACADEMY HIGH SCHOOL, UT\nSYRACUSE ARTS ACADEMY, UT\nTHOMAS EDISON - NORTH, UT\nTIMPANOGOS ACADEMY, UT\nTINTIC SCHOOL DISTRICT, UT\nTOOELE SCHOOL DISTRICT, UT\nTUACAHN HIGH SCHOOL FOR THE PERFORMING ARTS,\nUT\nUINTAH RIVER HIGH, UT\nUINTAH SCHOOL DISTRICT, UT\nUTAH CONNECTIONS ACADEMY, UT\nUTAH COUNTY ACADEMY OF SCIENCE, UT\nUTAH ELECTRONIC HIGH SCHOOL, UT"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1574,
+                "to": 1590
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "UTAH ELECTRONIC HIGH SCHOOL, UT\nUTAH SCHOOLS FOR DEAF & BLIND, UT\nUTAH STATE OFFICE OF EDUCATION, UT\nUTAH VIRTUAL ACADEMY, UT\nVENTURE ACADEMY, UT\nVISTA AT ENTRADA SCHOOL OF PERFORMING ARTS\nAND TECHNOLOGY, UT\nWALDEN SCHOOL OF LIBERAL ARTS, UT\nWASATCH PEAK ACADEMY, UT\nWASATCH SCHOOL DISTRICT, UT\nWASHINGTON SCHOOL DISTRICT, UT\nWAYNE SCHOOL DISTRICT, UT\nWEBER SCHOOL DISTRICT, UT\nWEILENMANN SCHOOL OF DISCOVERY, UT\nHIGHER EDUCATION\nARGOSY UNIVERSITY\nBATON ROUGE COMMUNITY COLLEGE, LA"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1589,
+                "to": 1605
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "ARGOSY UNIVERSITY\nBATON ROUGE COMMUNITY COLLEGE, LA\nBIRTHINGWAY COLLEGE OF MIDWIFERY\nBLUE MOUNTAIN COMMUNITY COLLEGE\nBRIGHAM YOUNG UNIVERSITY - HAWAII\nCENTRAL OREGON COMMUNITY COLLEGE\nCENTENARY COLLEGE OF LOUISIANA\nCHEMEKETA COMMUNITY COLLEGE\nCLACKAMAS COMMUNITY COLLEGE\nCOLLEGE OF THE MARSHALL ISLANDS\nCOLUMBIA GORGE COMMUNITY COLLEGE\nCONCORDIA UNIVERSITY\nGEORGE FOX UNIVERSITY\nKLAMATH COMMUNITY COLLEGE DISTRICT\nLANE COMMUNITY COLLEGE\nLEWIS AND CLARK COLLEGE\nLINFIELD COLLEGE"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1604,
+                "to": 1621
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "LEWIS AND CLARK COLLEGE\nLINFIELD COLLEGE\nLINN-BENTON COMMUNITY COLLEGE\nLOUISIANA COLLEGE, LA\nLOUISIANA STATE UNIVERSITY\nLOUISIANA STATE UNIVERSITY HEALTH SERVICES\nMARYLHURST UNIVERSITY\nMT. HOOD COMMUNITY COLLEGE\nMULTNOMAH BIBLE COLLEGE\nNATIONAL COLLEGE OF NATURAL MEDICINE\nNORTHWEST CHRISTIAN COLLEGE\nOREGON HEALTH AND SCIENCE UNIVERSITY\nOREGON INSTITUTE OF TECHNOLOGY\nOREGON STATE UNIVERSITY\nOREGON UNIVERSITY SYSTEM\nPACIFIC UNIVERSITY\nPIONEER PACIFIC COLLEGE\nPORTLAND COMMUNITY COLLEGE"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1620,
+                "to": 1626
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "PIONEER PACIFIC COLLEGE\nPORTLAND COMMUNITY COLLEGE\nPORTLAND STATE UNIVERSITY\nREED COLLEGE\nRESEARCH CORPORATION OF THE UNIVERSITY OF\nHAWAII\nROGUE COMMUNITY COLLEGE"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1628,
+                "to": 1645
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "Page | 14\nSOUTHEASTERN LOUISIANA UNIVERSITY\nSOUTHERN OREGON UNIVERSITY (OREGON\nUNIVERSITY SYSTEM)\nSOUTHWESTERN OREGON COMMUNITY COLLEGE\nTULANE UNIVERSITY\nTILLAMOOK BAY COMMUNITY COLLEGE\nUMPQUA COMMUNITY COLLEGE\nUNIVERSITY OF HAWAII BOARD OF REGENTS\nUNIVERSITY OF HAWAII-HONOLULU COMMUNITY\nCOLLEGE\nUNIVERSITY OF OREGON-GRADUATE SCHOOL\nUNIVERSITY OF PORTLAND\nUNIVERSITY OF NEW ORLEANS\nWESTERN OREGON UNIVERSITY\nWESTERN STATES CHIROPRACTIC COLLEGE\nWILLAMETTE UNIVERSITY\nXAVIER UNIVERSITY"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1644,
+                "to": 1661
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "WILLAMETTE UNIVERSITY\nXAVIER UNIVERSITY\nUTAH SYSTEM OF HIGHER EDUCATION, UT\nUNIVERSITY OF UTAH, UT\nUTAH STATE UNIVERSITY, UT\nWEBER STATE UNIVERSITY, UT\nSOUTHERN UTAH UNIVERSITY, UT\nSNOW COLLEGE, UT\nDIXIE STATE COLLEGE, UT\nCOLLEGE OF EASTERN UTAH, UT\nUTAH VALLEY UNIVERSITY, UT\nSALT LAKE COMMUNITY COLLEGE, UT\nUTAH COLLEGE OF APPLIED TECHNOLOGY, UT\nSTATE AGENCIES\nADMIN. SERVICES OFFICE\nBOARD OF MEDICAL EXAMINERS\nHAWAII CHILD SUPPORT ENFORCEMENT AGENCY\nHAWAII DEPARTMENT OF TRANSPORTATION"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1661,
+                "to": 1677
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "HAWAII DEPARTMENT OF TRANSPORTATION\nHAWAII HEALTH SYSTEMS CORPORATION\nOFFICE OF MEDICAL ASSISTANCE PROGRAMS\nOFFICE OF THE STATE TREASURER\nOREGON BOARD OF ARCHITECTS\nOREGON CHILD DEVELOPMENT COALITION\nOREGON DEPARTMENT OF EDUCATION\nOREGON DEPARTMENT OF FORESTRY\nOREGON DEPT OF TRANSPORTATION\nOREGON DEPT. OF EDUCATION\nOREGON LOTTERY\nOREGON OFFICE OF ENERGY\nOREGON STATE BOARD OF NURSING\nOREGON STATE DEPT OF CORRECTIONS\nOREGON STATE POLICE\nOREGON TOURISM COMMISSION\nOREGON TRAVEL INFORMATION COUNCIL"
+        }
+      },
+      {
+        "json": {
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "loc": {
+              "lines": {
+                "from": 1677,
+                "to": 1689
+              }
+            },
+            "file_id": "1759867182773_519168_2_RFP_R10_1176_Furniture_pdf",
+            "user_id": "cmggqhlat0000p801y7r4b5ws"
+          },
+          "pageContent": "OREGON TRAVEL INFORMATION COUNCIL\nSANTIAM CANYON COMMUNICATION CENTER\nSEIU LOCAL 503, OPEU\nSOH- JUDICIARY CONTRACTS AND PURCH\nSTATE DEPARTMENT OF DEFENSE, STATE OF HAWAII\nSTATE OF HAWAII\nSTATE OF HAWAII, DEPT. OF EDUCATION\nSTATE OF LOUISIANA\nSTATE OF LOUISIANA DEPT. OF EDUCATION\nSTATE OF LOUISIANA, 26\nTH \nJUDICIAL DISTRICT ATTORNEY\nSTATE OF UTAH"
+        }
+      }
+    ]
+  },
   "connections": {
     "Qdrant Vector Store2": {
       "main": [
         [
           {
-            "node": "Update Status1",
+            "node": "Aggregate",
             "type": "main",
             "index": 0
           }
@@ -1173,11 +4594,22 @@
           }
         ]
       ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Update Status1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
   "settings": {},
-  "versionId": "279ebf26-2b02-4aa0-9d8d-575bdfce3c88",
+  "versionId": "01ee1622-069a-4c82-9154-4289d8b70f72",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f07f836cac22cad92e5e5eaae0fd8126a9218c771c9e8519790581de3bb2e0e0"

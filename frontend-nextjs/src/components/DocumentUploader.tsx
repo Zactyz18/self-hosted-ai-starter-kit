@@ -3,9 +3,15 @@ import { uploadDocument } from '../services/api';
 
 interface DocumentUploaderProps {
   onUploadSuccess: () => void;
+  disabled?: boolean;
+  disabledMessage?: string;
 }
 
-export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadSuccess }) => {
+export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ 
+  onUploadSuccess,
+  disabled = false,
+  disabledMessage
+}) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState<string>('');
@@ -13,7 +19,9 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadSucc
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
-    setIsDragging(true);
+    if (!disabled) {
+      setIsDragging(true);
+    }
   };
 
   const handleDragLeave = (e: React.DragEvent) => {
@@ -25,6 +33,8 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadSucc
     e.preventDefault();
     setIsDragging(false);
 
+    if (disabled) return;
+
     const files = Array.from(e.dataTransfer.files);
     if (files.length > 0) {
       handleFileUpload(files[0]);
@@ -32,6 +42,8 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadSucc
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (disabled) return;
+    
     const files = e.target.files;
     if (files && files.length > 0) {
       handleFileUpload(files[0]);
@@ -83,6 +95,7 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadSucc
   };
 
   const openFileDialog = () => {
+    if (disabled) return;
     fileInputRef.current?.click();
   };
 
@@ -99,7 +112,7 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadSucc
               ? 'border-[#4EACFA] bg-blue-50' 
               : 'border-slate-300 hover:border-slate-400'
             }
-            ${isUploading ? 'opacity-50 pointer-events-none' : 'cursor-pointer'}
+            ${(isUploading || disabled) ? 'opacity-50 pointer-events-none' : 'cursor-pointer'}
           `}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
@@ -112,10 +125,22 @@ export const DocumentUploader: React.FC<DocumentUploaderProps> = ({ onUploadSucc
             className="hidden"
             accept=".pdf,.txt,.docx"
             onChange={handleFileSelect}
-            disabled={isUploading}
+            disabled={isUploading || disabled}
           />
           
-          {isUploading ? (
+          {disabled ? (
+            <div className="flex flex-col items-center">
+              <svg className="w-12 h-12 text-slate-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <p className="text-lg font-medium text-slate-500 mb-2">
+                Uploads Disabled
+              </p>
+              <p className="text-sm text-slate-400">
+                {disabledMessage || 'Document uploads are currently disabled'}
+              </p>
+            </div>
+          ) : isUploading ? (
             <div className="flex flex-col items-center">
               <div className="w-8 h-8 border-4 border-[#4EACFA] border-t-transparent rounded-full animate-spin mb-4"></div>
               <p className="text-slate-600">Processing your document...</p>

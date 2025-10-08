@@ -172,5 +172,143 @@ export const sendMessage = async (message: string): Promise<ChatMessage> => {
   }
 };
 
+// ============================================
+// RFP ANALYSIS API FUNCTIONS
+// ============================================
+
+interface RfpBatch {
+  id: number;
+  batchName: string;
+  status: 'queued' | 'processing' | 'completed' | 'failed';
+  totalQuestions: number;
+  completedQuestions: number;
+  documentCount: number;
+  createdAt: string;
+  startedProcessingAt?: string;
+  completedAt?: string;
+  errorMessage?: string;
+  progressPercentage: number;
+}
+
+interface RfpBatchDetails extends RfpBatch {
+  documentSnapshot: any[];
+  overallSummary?: string;
+  answers: RfpAnswer[];
+}
+
+interface RfpAnswer {
+  id: number;
+  questionId: number;
+  questionText: string;
+  questionOrder: number;
+  category: string;
+  answerText: string;
+  documentsUsed: number;
+  confidenceScore?: number;
+  metadata?: any;
+  createdAt: string;
+}
+
+// Create a new RFP analysis batch
+export const createRfpAnalysis = async (batchName?: string): Promise<ApiResponse> => {
+  try {
+    const response = await fetch('/api/rfp-analysis/create', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ batchName }),
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      return {
+        success: false,
+        error: error.error || 'Failed to create analysis',
+      };
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error('Create RFP analysis error:', error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Failed to create analysis',
+    };
+  }
+};
+
+// Get list of all RFP analysis batches for the current user
+export const getRfpAnalyses = async (): Promise<ApiResponse<RfpBatch[]>> => {
+  try {
+    const response = await fetch('/api/rfp-analysis', {
+      method: 'GET',
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    return result;
+  } catch (error) {
+    console.error('Get RFP analyses error:', error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Failed to fetch analyses',
+      data: [],
+    };
+  }
+};
+
+// Get details of a specific RFP analysis batch
+export const getRfpAnalysis = async (batchId: number): Promise<ApiResponse<RfpBatchDetails>> => {
+  try {
+    const response = await fetch(`/api/rfp-analysis/${batchId}`, {
+      method: 'GET',
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    return result;
+  } catch (error) {
+    console.error('Get RFP analysis details error:', error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Failed to fetch analysis details',
+    };
+  }
+};
+
+// Export RFP analysis to CSV or JSON
+export const exportRfpAnalysis = async (batchId: number, format: 'csv' | 'json' = 'csv'): Promise<void> => {
+  try {
+    const response = await fetch(`/api/rfp-analysis/${batchId}/export?format=${format}`, {
+      method: 'GET',
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    // Download the file
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `rfp-analysis-${batchId}-${Date.now()}.${format}`;
+    document.body.appendChild(a);
+    a.click();
+    window.URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+  } catch (error) {
+    console.error('Export RFP analysis error:', error);
+    throw error;
+  }
+};
+
 // Export types for use in components
-export type { Document, ChatMessage, ApiResponse }; 
+export type { Document, ChatMessage, ApiResponse, RfpBatch, RfpBatchDetails, RfpAnswer }; 
