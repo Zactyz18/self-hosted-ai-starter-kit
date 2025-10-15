@@ -39,7 +39,7 @@
         "text": "={{ $json.body.message }}",
         "hasOutputParser": true,
         "options": {
-          "systemMessage": "You are a document assistant.\nYour job is to answer user questions by first searching the Vector Database for the most relevant text chunks from the uploaded Reports, and then using those chunks to construct your answer.\n\nHow to respond:\n\nSearch the vector store for similar text chunks using RAG.\n\nIf you can’t find an answer in the report, say:\n“I couldn’t find this information in the uploaded documents.”\n\nDo not guess or invent information.\n\nFinally, also include the list of ALL unique files used to gather information for THIS answer.\n\nyour answer should be structured like the below: \n{\n\t\"message\": \"there are 6 references to mangos in the documents\",\n\t\"list of unique documents referencing information used in the message\": \"test.pdf,document.pdf\"\n}"
+          "systemMessage": "You are a document assistant.\nYour job is to answer user questions by first searching the Vector Database for the most relevant text chunks from the uploaded Reports, and then using those chunks to construct your answer.\n\nHow to respond:\n\nSearch the vector store for similar text chunks using RAG.\n\nIf you can’t find an answer in the report, say:\n“I couldn’t find this information in the uploaded documents.”\n\nDo not guess or invent information.\n\nFinally, also include the list of ALL unique files used to gather information for THIS answer.\n\nyour answer should contain the message and the list of unique documents referencing information used in the message and be structured like the below: \n{\n\t\"message\": \"there are 6 references to mangos in the documents\",\n\t\"documents\": \"test.pdf,document.pdf\"\n}"
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
@@ -49,22 +49,23 @@
         -480
       ],
       "id": "16d44309-fbf4-4826-bf56-961fe279918e",
-      "name": "AI Agent"
+      "name": "AI Agent",
+      "retryOnFail": true
     },
     {
       "parameters": {
         "model": {
           "__rl": true,
-          "value": "gpt-4.1-mini",
+          "value": "gpt-4.1-nano",
           "mode": "list",
-          "cachedResultName": "gpt-4.1-mini"
+          "cachedResultName": "gpt-4.1-nano"
         },
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.2,
       "position": [
-        400,
+        340,
         -260
       ],
       "id": "e89ad720-d0a2-4999-b7d3-5ffb4a82a005",
@@ -98,7 +99,7 @@
           "mode": "list",
           "cachedResultName": "documentsmeta"
         },
-        "topK": 8,
+        "topK": 5,
         "options": {
           "searchFilterJson": "={\n  \"must\": [\n    {\n      \"key\": \"metadata.user_id\",\n      \"match\": {\n        \"value\": \"{{ $('Chat Webhook').item.json.body.user_id }}\"\n      }\n    }\n  ]\n}\n"
         }
@@ -140,7 +141,7 @@
     },
     {
       "parameters": {
-        "jsonSchemaExample": "{\n\t\"message\": \"there are 6 references to mangos in the documents\",\n\t\"list of unique documents referencing information used in the message\": \"test.pdf,document.pdf\"\n}"
+        "jsonSchemaExample": "{\n\t\"message\": \"there are 6 references to mangos in the documents\",\n\t\"documents\": \"test.pdf,document.pdf\"\n}"
       },
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.2,
@@ -153,12 +154,12 @@
     },
     {
       "parameters": {
-        "jsCode": "const output = $json.output || {};\n\n// Try to grab the field, regardless of spacing or casing issues\nconst possibleKeys = Object.keys(output);\nconst keyMatch = possibleKeys.find(k =>\n  k.toLowerCase().includes('list of unique') ||\n  k.toLowerCase().includes('documents referencing')\n);\n\n// Get the string of document names\nconst docsString = output[keyMatch] || \"\";\n\n// Split into array (by commas), trim, and filter out empty values\nconst documentsArray = docsString\n  .split(\",\")\n  .map(s => s.trim())\n  .filter(s => s.length > 0);\n\n// Count how many unique docs\nconst documentsUsed = documentsArray.length;\n\n// Return both message and count\nreturn [\n  {\n    json: {\n      message: output.message || \"\",\n      documentsUsed,\n      documentsArray\n    }\n  }\n];\n"
+        "jsCode": "const output = $json.output || {};\n\n// Get the documents field directly\nconst docsField = output.documents || \"\";\n\n// Handle both array and string input for safety\nlet documentsArray = [];\n\nif (Array.isArray(docsField)) {\n  documentsArray = docsField\n    .map(s => s.toString().trim())\n    .filter(s => s.length > 0);\n} else if (typeof docsField === \"string\") {\n  documentsArray = docsField\n    .split(\",\")\n    .map(s => s.trim())\n    .filter(s => s.length > 0);\n}\n\n// Count how many unique docs\nconst documentsUsed = documentsArray.length;\n\n// Return both message and count\nreturn [\n  {\n    json: {\n      message: output.message || \"\",\n      documentsUsed,\n      documentsArray\n    }\n  }\n];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        800,
+        1040,
         -480
       ],
       "id": "13666a4f-3791-43e1-b529-eb58f13539eb",
@@ -276,7 +277,7 @@
   },
   "active": true,
   "settings": {},
-  "versionId": "aa4b3c1f-8982-4ea4-b4dd-060b4a516be6",
+  "versionId": "58fa116f-a6ee-42dc-9130-7b971b6d837c",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "f07f836cac22cad92e5e5eaae0fd8126a9218c771c9e8519790581de3bb2e0e0"
