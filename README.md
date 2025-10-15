@@ -35,12 +35,33 @@ The application consists of several components:
 
 ## Quick Start
 
+### TL;DR - Get Running in 3 Steps
+
+If you have Docker installed and an OpenAI API key:
+
+```bash
+# 1. Clone and navigate to the project
+git clone <repository-url>
+cd self-hosted-ai-starter-kit
+
+# 2. Set up environment
+cp .env.example .env
+# Edit .env and add your OPENAI_API_KEY
+
+# 3. Start everything
+docker-compose up -d
+```
+
+Wait 5-10 minutes for first-time setup, then visit http://localhost
+
+For more detailed deployment instructions, troubleshooting, and production deployment, see [DEPLOYMENT.md](DEPLOYMENT.md)
+
 ### Prerequisites
 
 - Docker and Docker Compose
-- OpenAI API key
+- OpenAI API key ([get one here](https://platform.openai.com/api-keys))
 
-### Setup
+### Detailed Setup
 
 1. **Clone the repository**
    ```bash
@@ -53,57 +74,55 @@ The application consists of several components:
    cp .env.example .env
    ```
    
-   Edit `.env` and add your configuration:
+   **REQUIRED:** Edit `.env` and add your OpenAI API key:
    ```env
-   # OpenAI Configuration
-   OPENAI_API_KEY=your-openai-api-key-here
-   
-   # Database Configuration
-   POSTGRES_USER=postgres
-   POSTGRES_PASSWORD=your-secure-password
-   POSTGRES_DB=n8n
-   
-   # n8n Configuration
-   N8N_ENCRYPTION_KEY=your-encryption-key
-   N8N_USER_MANAGEMENT_JWT_SECRET=your-jwt-secret
+   OPENAI_API_KEY=your-actual-openai-api-key-here
    ```
+   
+   The other variables have sensible defaults for local development, but you should change them for production:
+   - Database passwords (`POSTGRES_PASSWORD`)
+   - Security secrets (`N8N_ENCRYPTION_KEY`, `AUTH_SECRET`, `NEXTAUTH_SECRET`)
+   - n8n admin credentials (`N8N_USER`, `N8N_PASS`)
 
 3. **Start the application**
-   
-   **For Production (optimized builds):**
    ```bash
    docker-compose up -d
    ```
    
-   **For Development (with hot reloading):**
-   ```bash
-   docker-compose -f docker-compose.dev.yml up -d
-   ```
+   This will:
+   - Pull all necessary Docker images
+   - Create and start all containers
+   - Initialize databases
+   - Import n8n workflows automatically
+   
+   First-time setup may take 5-10 minutes depending on your internet connection.
 
 4. **Access the applications**
-   - **Frontend**: http://localhost:3000 - Main RAG application
-   - **n8n**: http://localhost:5678 - Workflow management
-   - **Qdrant**: http://localhost:6333 - Vector database dashboard
+   - **Frontend**: http://localhost - Main RAG application
+   - **n8n**: http://localhost/n8n/ - Workflow management (login with credentials from `.env`)
+   - **Qdrant**: http://localhost:6333/dashboard - Vector database dashboard
+   - **PGAdmin**: http://localhost:5050 - Database management (optional)
 
 ### Initial Setup
 
-1. **Setup n8n workflows**
+1. **Verify n8n workflows are active**
    - The workflows are automatically imported on first run
-   - Access n8n at http://localhost:5678
-   - Activate the four RAG workflows:
+   - Access n8n at http://localhost/n8n/ (use credentials from your `.env` file)
+   - Check that these workflows are activated:
      - Document Upload & Ingestion
-     - List Documents  
+     - Document Process & Ingest
+     - Document Status & List  
      - Delete Document
      - RAG Chat
+   - If any workflow shows as inactive, click to activate it
 
-2. **Configure credentials in n8n**
-   - Add your OpenAI API key
-   - Configure Qdrant connection (should work with defaults)
-
-3. **Start using the application**
-   - Go to http://localhost:3000
+2. **Start using the application**
+   - Go to http://localhost
+   - Create an account or sign in
    - Upload your first document
    - Start asking questions!
+
+**Note:** The OpenAI credentials are automatically configured from your `.env` file. If you need to update them, change the `OPENAI_API_KEY` in `.env` and restart the containers with `docker-compose restart`.
 
 ## Usage
 
